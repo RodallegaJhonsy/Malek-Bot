@@ -1,0 +1,63 @@
+{
+  "_ayuda": [
+    "Aquí están todos los textos del bot. Guarda y el bot los toma solo, sin reiniciar.",
+    "Lo que va entre llaves se reemplaza solo. Siempre puedes usar {bot}, {prefijo} y {usuario}.",
+    "Para escribir varias líneas usa una lista, como en 'menu'.",
+    "Para quitar una reacción o un aviso, déjalo vacío: \"\""
+  ],
+
+  "reacciones": {
+    "cargando": "⏳",
+    "exito": "✅",
+    "error": "❌",
+    "sinPermiso": "🚫",
+    "espera": "🐢",
+    "noExiste": "❓"
+  },
+
+  "avisos": {
+    "soloDueno": "🚫 Ese comando es solo para el dueño del bot.",
+    "soloAdmin": "🚫 Ese comando es solo para los admins del grupo.",
+    "soloGrupo": "👥 Ese comando solo funciona en grupos.",
+    "faltanDatos": "✍️ Te faltó algo. Se usa así:\n*{uso}*",
+    "error": "😵 Algo salió mal con *{prefijo}{comando}*. Intenta otra vez.",
+    "tardoMucho": "⌛ *{prefijo}{comando}* tardó demasiado. Intenta más tarde.",
+    "noExiste": ""
+  },
+
+  "menu": {
+    "encabezado": [
+      "╭──────────────",
+      "│ 🤖 *{bot}*",
+      "│ Hola, {usuario}",
+      "│ Comandos: {total}",
+      "╰──────────────"
+    ],
+    "categoria": "\n*{categoria}*",
+    "comando": "  {emoji} *{uso}*\n      {descripcion}",
+    "pie": "\n_Más detalles: {prefijo}menu <comando>_",
+    "detalle": [
+      "{emoji} *{prefijo}{comando}*",
+      "{descripcion}",
+      "",
+      "Uso: {uso}",
+      "También: {alias}",
+      "Lo puede usar: {permiso}"
+    ],
+    "noEncontrado": "No conozco el comando *{comando}*."
+  },
+
+  "categorias": {
+    "general": "📌 General",
+    "dueno": "👑 Dueño"
+  },
+
+  "permisos": {
+    "todos": "todos",
+    "admin": "admins del grupo",
+    "dueno": "el dueño del bot"
+  },
+
+  "ping": "🏓 Pong. Llevo encendido {tiempo} y uso {ram} MB de RAM.",
+  "reiniciar": "🔄 Ya vuelvo, dame unos segundos."
+}

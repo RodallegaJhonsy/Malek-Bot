@@ -1,0 +1,9 @@
+{
+  "nombreBot": "Malek Bot",
+  "prefijo": "!",
+  "soloEnGrupos": true,
+  "reaccionar": true,
+  "segundosEntreComandos": 2,
+  "segundosMaximosPorComando": 60,
+  "mostrarEnTerminal": "grupos"
+}

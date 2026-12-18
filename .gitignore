@@ -1,0 +1,7 @@
+node_modules/
+# Privado: quien tenga estos archivos puede entrar a tu WhatsApp
+sesion/
+.env
+# Archivos de ejecución
+logs/
+*.pid

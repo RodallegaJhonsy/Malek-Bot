@@ -1,0 +1,2 @@
+# Windows no debe cambiar los saltos de línea: bot.sh dejaría de funcionar en Termux
+* text=auto eol=lf
