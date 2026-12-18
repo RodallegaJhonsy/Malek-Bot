@@ -4,9 +4,8 @@ export default {
   descripcion: 'Reinicia el bot',
   permiso: 'dueno',
 
-  async ejecutar({ responder, frase }) {
+  async ejecutar({ responder, frase, reiniciar }) {
     await responder(frase('reiniciar'))
-    // bot.sh lo vuelve a encender. La pausa deja salir el mensaje y la reacción.
-    setTimeout(() => process.kill(process.pid, 'SIGTERM'), 2500)
+    setTimeout(reiniciar, 2000) // la pausa deja salir el mensaje y la reacción
   }
 }

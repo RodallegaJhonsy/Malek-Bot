@@ -6,6 +6,9 @@ export const rutas = {
   sesion: `${raiz}sesion`,
   comandos: `${raiz}src/comandos`,
   ajustes: `${raiz}configuracion/ajustes.json`,
+  fuente: `${raiz}recursos/LilitaOne.ttf`,
   mensajes: `${raiz}configuracion/mensajes.json`,
+  motor: [`${raiz}src/nucleo`, `${raiz}src/utilidades`, `${raiz}src/index.js`],
+  revisar: `${raiz}herramientas/revisar.js`,
   plantillaComando: `${raiz}plantillas/comando.js`
 }

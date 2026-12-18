@@ -1,12 +1,15 @@
-import makeWASocket, { Browsers, DisconnectReason, useMultiFileAuthState } from 'baileys'
+import makeWASocket, { Browsers, DisconnectReason, jidDecode, useMultiFileAuthState } from 'baileys'
 import pino from 'pino'
-import { privado } from '../utilidades/ajustes.js'
+import { ajustes, privado } from '../utilidades/ajustes.js'
 import * as consola from '../utilidades/consola.js'
 import { rutas } from '../utilidades/rutas.js'
+import { avisarEventos } from './eventos.js'
 import { grupos } from './grupos.js'
 
 // bot.sh no reinicia el bot si termina con este código: hace falta que actúes tú
 export const REQUIERE_ATENCION = 78
+// Con este código, quien encendió el bot lo vuelve a encender enseguida
+export const REINICIAR = 75
 const MAX_SIN_CONEXION_MS = 5 * 60_000
 
 const problemas = {
@@ -79,10 +82,16 @@ export async function conectar({ vincular, crearManejador }) {
     }
     if (connection === 'open') {
       conectado = true
-      consola.bien('Conectado a WhatsApp')
+      const numero = jidDecode(sock.user?.id)?.user ?? ''
+      consola.bien(`Conectado a WhatsApp con el número ·${numero.slice(-4)}`)
       if (vincular) {
         consola.info('Sincronizando, espera 20 segundos...')
         setTimeout(() => salir(0), 20_000)
+      } else {
+        const lista = Object.values(await sock.groupFetchAllParticipating().catch(() => ({})))
+        for (const g of lista) grupos.recordar(g)
+        consola.info(`Estoy en ${lista.length} ${lista.length === 1 ? 'grupo' : 'grupos'}${lista.length ? `: ${lista.map(g => consola.limpiar(g.subject, 25)).slice(0, 8).join(', ')}` : ''}`)
+        consola.info(`Esperando mensajes. Escribe ${ajustes.prefijo}menu en un grupo`)
       }
     }
     if (connection === 'close' && !saliendo) {
@@ -93,12 +102,13 @@ export async function conectar({ vincular, crearManejador }) {
         consola.error(problemas[causa])
         await salir(REQUIERE_ATENCION)
       } else if (causa !== DisconnectReason.restartRequired) {
-        consola.aviso(`Sin conexión (${causa ?? '?'})`)
+        consola.aviso(`Sin conexión (código ${causa ?? '?'}). Reintentando...`)
       }
     }
   })
 
-  const manejar = crearManejador(sock)
+  if (!vincular) avisarEventos(sock)
+  const manejar = crearManejador(sock, { reiniciar: () => salir(REINICIAR) })
   sock.ev.on('messages.upsert', ({ messages, type }) => {
     if (vincular || type !== 'notify') return // "append": mensajes viejos o enviados por el propio bot
     for (const m of messages) void manejar(m).catch(e => consola.error('Error con un mensaje', e))
@@ -119,4 +129,6 @@ export async function conectar({ vincular, crearManejador }) {
     consola.error(`${vincular ? 'No se completó la vinculación, vuelve a intentarlo' : 'No se pudo conectar'}: ${e.message}`)
     await salir(1)
   })
+
+  return { reiniciar: () => salir(REINICIAR) }
 }

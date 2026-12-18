@@ -1,14 +1,24 @@
-// Revisa la configuración y los comandos sin conectarse a WhatsApp. Uso: npm run revisar
-import { cargarComandos, comandos } from '../src/nucleo/comandos.js'
-import { cargarAjustes } from '../src/utilidades/ajustes.js'
-import { cargarFrases } from '../src/utilidades/frases.js'
-
+// Revisa todo sin conectarse a WhatsApp. Uso: npm run revisar
+// Con --motor solo revisa que el motor cargue (lo usa el bot antes de reiniciarse).
+const soloMotor = process.argv.includes('--motor')
 const errores = []
-for (const [archivo, cargar] of [['ajustes.json', cargarAjustes], ['mensajes.json', cargarFrases]]) {
-  try { cargar() } catch (e) { errores.push(`${archivo}: ${e.message}`) }
+const probar = async (nombre, accion) => {
+  try { return await accion() } catch (e) { errores.push(`${nombre}: ${e.message}`) }
 }
-errores.push(...(await cargarComandos()))
-for (const c of comandos.lista()) console.log(`✔ ${c.categoria}/${c.nombre}`)
+
+for (const m of ['nucleo/conexion', 'nucleo/manejador', 'nucleo/recarga', 'nucleo/comandos', 'utilidades/bitacora']) {
+  await probar(`src/${m}.js`, () => import(`../src/${m}.js`))
+}
+const { cargarAjustes } = (await probar('ajustes', () => import('../src/utilidades/ajustes.js'))) ?? {}
+const { cargarFrases } = (await probar('frases', () => import('../src/utilidades/frases.js'))) ?? {}
+if (cargarAjustes) await probar('ajustes.json', cargarAjustes)
+if (cargarFrases) await probar('mensajes.json', cargarFrases)
+
+if (!soloMotor && !errores.length) {
+  const { cargarComandos, comandos } = await import('../src/nucleo/comandos.js')
+  errores.push(...(await cargarComandos()))
+  for (const c of comandos.lista()) console.log(`✔ ${c.categoria}/${c.nombre}`)
+}
 for (const e of errores) console.error(`✖ ${e}`)
-console.log(errores.length ? `\n${errores.length} por corregir.` : '\nTodo en orden.')
-process.exitCode = errores.length ? 1 : 0
+if (!soloMotor) console.log(errores.length ? `\n${errores.length} por corregir.` : '\nTodo en orden.')
+process.exit(errores.length ? 1 : 0)

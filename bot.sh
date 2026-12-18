@@ -47,6 +47,8 @@ bucle() {
     # Una señal interrumpe el primer wait: esperar a que el bot cierre bien
     if [ "$fin" = 1 ]; then wait "$hijo" 2>/dev/null; break; fi
     if [ "$codigo" = "$REQUIERE_ATENCION" ]; then echo "Detenido: revisa el error de arriba."; break; fi
+    # 75: el bot pidió reiniciarse (comando !reiniciar o cambio en el motor)
+    if [ "$codigo" = 75 ]; then sleep 1; continue; fi
     [ $(($(date +%s) - inicio)) -gt 120 ] && espera=3
     echo "El bot terminó (código $codigo). Reinicio en ${espera}s."
     sleep "$espera" & hijo=$!
@@ -103,23 +105,29 @@ ayuda() {
   echo " Ejemplo: bash bot.sh ver"
 }
 
-# Los cambios en comandos, mensajes y ajustes entran solos. Solo se reinicia si cambió el motor.
+# El bot aplica los cambios solo (y se reinicia si cambió el motor).
+# Aquí solo se apaga cuando hay que instalar algo o cambió este mismo archivo.
 actualizar() {
-  local antes despues
+  local antes despues estaba=0
   antes=$(git rev-parse HEAD) || exit 1
-  git pull --ff-only || exit 1
-  despues=$(git rev-parse HEAD)
+  git fetch --quiet || exit 1
+  despues=$(git rev-parse '@{u}') || exit 1
   if [ "$antes" = "$despues" ]; then echo "Ya tenías lo último."; return; fi
-  if git diff --name-only "$antes" "$despues" | grep -qvE '^(src/comandos|configuracion|plantillas|herramientas)/|\.md$'; then
-    npm ci --no-audit --no-fund || exit 1
-    if encendido; then parar && iniciar; fi
+  if git diff --name-only "$antes" "$despues" | grep -qE '^(package-lock\.json|bot\.sh)$'; then
+    encendido && estaba=1 && parar
+    git merge --ff-only --quiet '@{u}' && npm ci --no-audit --no-fund || { echo "No se pudo actualizar."; exit 1; }
+    if [ "$estaba" = 1 ]; then exec "$BASH" "$CARPETA/bot.sh" iniciar; fi
+    echo "Actualizado."
   else
-    echo "Cambios listos. El bot los toma en unos segundos."
+    git merge --ff-only --quiet '@{u}' || { echo "No se pudo actualizar."; exit 1; }
+    echo "Cambios listos. El bot los toma solo en unos segundos."
   fi
 }
 
 case "$1" in
-  instalar) npm ci --no-audit --no-fund ;;
+  instalar)
+    if ! command -v ffmpeg >/dev/null && command -v pkg >/dev/null; then pkg install -y ffmpeg; fi
+    npm ci --no-audit --no-fund ;;
   vincular) vincular ;;
   desvincular) desvincular ;;
   iniciar) iniciar ;;

@@ -22,7 +22,7 @@ function validar(c, archivo) {
     throw new Error('"alias" debe ser una lista: [\'uno\', \'dos\']')
   }
   return {
-    emoji: '🔹', descripcion: '', uso: '', permiso: 'todos', soloGrupo: false, minimoDatos: 0,
+    emoji: '🔹', descripcion: '', uso: '', permiso: 'todos', soloGrupo: false, botAdmin: false, minimoDatos: 0,
     ...c,
     nombre: c.nombre.toLowerCase(),
     alias: (c.alias ?? []).map(a => a.toLowerCase()),
@@ -54,7 +54,8 @@ export async function cargarComandos() {
           comando = validar(modulo.default, archivo)
           memoria.set(archivo, { version, comando })
         } catch (e) {
-          errores.push(`${corto}: ${e.message}`)
+          const falta = e.code === 'ERR_MODULE_NOT_FOUND' && /package '([^']+)'/.exec(e.message)?.[1]
+          errores.push(`${corto}: ${falta ? `falta instalar ${falta}. Apaga el bot y ejecuta: npm install` : e.message}`)
           if (!comando) continue // si había una versión buena, se sigue usando
         }
       }

@@ -2,6 +2,9 @@
   "_ayuda": [
     "Aquí están todos los textos del bot. Guarda y el bot los toma solo, sin reiniciar.",
     "Lo que va entre llaves se reemplaza solo. Siempre puedes usar {bot}, {prefijo} y {usuario}.",
+    "{algo:negrita} lo escribe en letra 𝐠𝐫𝐮𝐞𝐬𝐚 y {algo:titulo} en 𝐌𝐀𝐘𝐔́𝐒𝐂𝐔𝐋𝐀𝐒 𝐆𝐑𝐔𝐄𝐒𝐀𝐒. Ejemplo: {bot:titulo}.",
+    "{leermas} esconde lo que sigue detrás de 'Leer más'.",
+    "Un mensaje con 'tipo', 'titulo' y 'texto' sale dentro de una tarjeta. Los tipos y el diseño están en 'tarjetas'.",
     "Para escribir varias líneas usa una lista, como en 'menu'.",
     "Para quitar una reacción o un aviso, déjalo vacío: \"\""
   ],
@@ -15,41 +18,155 @@
     "noExiste": "❓"
   },
 
+  "tarjetas": {
+    "diseno": {
+      "arriba": [
+        "✿    {emoji}̶ִ    _︵꫶๋⏜꫶໋݊᷼︵࣪۫⊹⃬۫‌᩠໋࣪  {adorno}̶    ✿",
+        "  ㅤ۫ㅤ֢  {titulo:titulo}  𖦹"
+      ],
+      "linea": " ˖ ๋ {linea}",
+      "abajo": [
+        "    ╰    ─   ᗢ੭"
+      ]
+    },
+    "tipos": {
+      "info": { "emoji": "🔮", "adorno": "🌀" },
+      "exito": { "emoji": "🎉", "adorno": "✨" },
+      "error": { "emoji": "💥", "adorno": "🥀" },
+      "permiso": { "emoji": "🔒", "adorno": "🚫" },
+      "aviso": { "emoji": "📝", "adorno": "💡" }
+    }
+  },
+
   "avisos": {
-    "soloDueno": "🚫 Ese comando es solo para el dueño del bot.",
-    "soloAdmin": "🚫 Ese comando es solo para los admins del grupo.",
-    "soloGrupo": "👥 Ese comando solo funciona en grupos.",
-    "faltanDatos": "✍️ Te faltó algo. Se usa así:\n*{uso}*",
-    "error": "😵 Algo salió mal con *{prefijo}{comando}*. Intenta otra vez.",
-    "tardoMucho": "⌛ *{prefijo}{comando}* tardó demasiado. Intenta más tarde.",
+    "error": {
+      "tipo": "error",
+      "titulo": "Algo salió mal",
+      "texto": [
+        "{usuario}, *{prefijo}{comando}* no funcionó esta vez.",
+        "Intenta de nuevo en un momento 🛠️"
+      ]
+    },
+    "detalleParaDueno": "👑 Detalle: {detalle}",
+    "sinInternet": {
+      "tipo": "error",
+      "titulo": "Sin señal",
+      "texto": [
+        "*{prefijo}{comando}* no pudo conectarse a internet.",
+        "Prueba otra vez en un ratico 📡"
+      ]
+    },
+    "tardoMucho": {
+      "tipo": "error",
+      "titulo": "Se me fue el tiempo",
+      "texto": [
+        "*{prefijo}{comando}* tardó demasiado ⌛",
+        "Intenta más tarde."
+      ]
+    },
+    "fallar": { "tipo": "error", "titulo": "No se pudo", "texto": "{motivo}" },
+    "faltanDatos": {
+      "tipo": "aviso",
+      "titulo": "Te faltó algo",
+      "texto": [
+        "Se usa así:",
+        "*{uso}*"
+      ]
+    },
+    "soloDueno": {
+      "tipo": "permiso",
+      "titulo": "Zona privada",
+      "texto": [
+        "Ese comando es solo para el dueño 👑"
+      ]
+    },
+    "soloAdmin": {
+      "tipo": "permiso",
+      "titulo": "Solo admins",
+      "texto": [
+        "Ese comando es para los admins del grupo ⭐"
+      ]
+    },
+    "soloGrupo": {
+      "tipo": "permiso",
+      "titulo": "Solo en grupos",
+      "texto": [
+        "Úsalo dentro de un grupo 👥"
+      ]
+    },
+    "botSinAdmin": {
+      "tipo": "permiso",
+      "titulo": "Necesito ser admin",
+      "texto": ["Hazme admin del grupo para usar *{prefijo}{comando}* 🙏"]
+    },
+    "whatsappNoDejo": {
+      "tipo": "error",
+      "titulo": "WhatsApp dijo que no",
+      "texto": [
+        "No me dejó hacer *{prefijo}{comando}*.",
+        "Revisa si sigo siendo admin o espera un momento."
+      ]
+    },
+    "parecido": {
+      "tipo": "aviso",
+      "titulo": "No existe",
+      "texto": [
+        "No conozco *{prefijo}{comando}*",
+        "¿Quisiste decir *{prefijo}{sugerencia}*?"
+      ]
+    },
     "noExiste": ""
   },
 
   "menu": {
     "encabezado": [
-      "╭──────────────",
-      "│ 🤖 *{bot}*",
-      "│ Hola, {usuario}",
-      "│ Comandos: {total}",
-      "╰──────────────"
+      "✿    🔮̶ִ    _︵꫶๋⏜꫶໋݊᷼︵࣪۫⊹⃬۫‌᩠໋࣪  🌀̶    ✿",
+      "    ♡.            ꒒ ০ ⌵ ୧ .             ♡.      ",
+      "  ㅤ۫ㅤ֢  {bot:titulo}  𖦹",
+      "         ۫ㅤ֢ 👤  𝐔𝐬𝐞𝐫: {usuario} 𖦹",
+      "         ۫ㅤ֢ ✨  𝐑𝐚𝐧𝐤: {rango} 𖦹",
+      "         ۫ㅤ֢ 📜  𝐂𝐨𝐦𝐚𝐧𝐝𝐨𝐬: {total} 𖦹",
+      "    ╰    ─   ᗢ੭",
+      " ⌢⃞🧙🏽‍♂   ࣪    ⁕ִ۫      ꣸⃪ꠋ᰷ ✿ ˖   ݁ ꪆ   𝇆{leermas}"
     ],
-    "categoria": "\n*{categoria}*",
-    "comando": "  {emoji} *{uso}*\n      {descripcion}",
-    "pie": "\n_Más detalles: {prefijo}menu <comando>_",
-    "detalle": [
-      "{emoji} *{prefijo}{comando}*",
-      "{descripcion}",
+    "categoria": [
       "",
-      "Uso: {uso}",
-      "También: {alias}",
-      "Lo puede usar: {permiso}"
+      "━━ִ─     ───ׂ ─ׂ──    ─ִ━━",
+      "⏤͟͟͞͞╭ִ╼࣪ {categoria:titulo} {emoji}𖦹"
     ],
-    "noEncontrado": "No conozco el comando *{comando}*."
+    "comando": "`˖ ๋{emoji}￫ {prefijo}{comando}`",
+    "pie": [
+      "",
+      "━━ִ─     ───ׂ ─ׂ──    ─ִ━━",
+      "_{prefijo}menu <comando> te explica cada uno_"
+    ],
+    "detalle": {
+      "tipo": "info",
+      "titulo": "{comando}",
+      "texto": [
+        "{emoji} {descripcion}",
+        "",
+        "✍️ Uso: *{uso}*",
+        "🔁 También: {alias}",
+        "🔑 Lo usan: {permiso}"
+      ]
+    },
+    "noEncontrado": "No conozco el comando *{buscado}*."
+  },
+
+  "rangos": {
+    "dueno": "👑 Dueño",
+    "admin": "⭐ Admin",
+    "todos": "🌀 Miembro"
   },
 
   "categorias": {
-    "general": "📌 General",
-    "dueno": "👑 Dueño"
+    "general": { "titulo": "General", "emoji": "🌐" },
+    "juegos": { "titulo": "Juegos", "emoji": "🎮" },
+    "tools": { "titulo": "Tools", "emoji": "🧰" },
+    "economia": { "titulo": "Economía", "emoji": "💰" },
+    "admin": { "titulo": "Admin", "emoji": "🔰" },
+    "dueno": { "titulo": "Dueño", "emoji": "👑" }
   },
 
   "permisos": {
@@ -58,6 +175,169 @@
     "dueno": "el dueño del bot"
   },
 
-  "ping": "🏓 Pong. Llevo encendido {tiempo} y uso {ram} MB de RAM.",
-  "reiniciar": "🔄 Ya vuelvo, dame unos segundos."
+  "ping": {
+    "tipo": "info",
+    "titulo": "Pong",
+    "texto": [
+      "🏓 Aquí estoy, {usuario}",
+      "⏰ Despierto hace {tiempo}",
+      "🧠 Memoria: {ram} MB"
+    ]
+  },
+
+  "archivos": {
+    "unaVez": "Los archivos de *ver una vez* no se tocan. Se respetan 🤫",
+    "noSirve": "No reconozco ese archivo. Prueba con uno normal.",
+    "muyPesado": "Ese archivo pesa demasiado. Prueba con uno más corto 🐘",
+    "noDescarga": "WhatsApp ya no tiene ese archivo. Envíalo otra vez.",
+    "sinSonido": "Ese video no tiene sonido 🔇",
+    "sinFfmpeg": "Al bot le falta una herramienta para convertir archivos. Avísale al dueño 👑"
+  },
+
+  "sticker": {
+    "paquete": "✨ Hecho por {usuario}",
+    "autor": "🤖 {bot}",
+    "sinFoto": "Envía una foto o un video corto con *{prefijo}sticker*, o responde a uno con ese comando 📸",
+    "yaEsSticker": "Eso ya es un sticker 😅"
+  },
+
+  "toimg": {
+    "sinSticker": "Responde a un sticker con *{prefijo}toimg* 🖼️",
+    "listo": "🖼️ Aquí tienes, {usuario}",
+    "listoAnimado": "🖼️ Era animado: esta es su primera imagen, {usuario}"
+  },
+
+  "ttp": {
+    "sinTexto": "Escribe algo: *{prefijo}ttp Hola parce*, o responde a un mensaje.",
+    "muyLargo": "Máximo {maximo} letras, para que se alcance a leer.",
+    "sinLetras": "Solo puedo escribir letras, números y signos. Los emojis no me salen 😔"
+  },
+
+  "tomp3": {
+    "sinVideo": "Responde a un video o a un audio con *{prefijo}tomp3* 🎬"
+  },
+
+  "tts": {
+    "sinTexto": "Escribe algo: *{prefijo}tts Hola parce*, o responde a un mensaje.",
+    "muyLargo": "Máximo {maximo} letras por audio.",
+    "noDisponible": "La voz no está disponible ahora. Prueba más tarde 🔌"
+  },
+
+  "comprimir": {
+    "sinArchivo": "Envía una foto, un video o un archivo con *{prefijo}comprimir*, o responde a uno 📦",
+    "paciencia": {
+      "tipo": "info",
+      "titulo": "Comprimiendo",
+      "texto": [
+        "📦 Pesa {peso}. Esto puede tardar unos minutos.",
+        "Te aviso cuando termine, {usuario}."
+      ]
+    },
+    "listo": "📦 {antes} ➜ *{despues}* ({ahorro} % menos)",
+    "yaLiviano": "Ese archivo ya está bien comprimido: no pude bajarle más.",
+    "protegido": "Ese archivo tiene contraseña 🔐",
+    "firmado": "Ese PDF está firmado digitalmente. Si lo comprimo, la firma deja de valer ✍️",
+    "danado": "No pude abrir ese archivo. Puede estar dañado.",
+    "muyLento": "Es demasiado para el bot. Prueba con un archivo más pequeño 🐢"
+  },
+
+  "qr": {
+    "sinTexto": "Escribe algo: *{prefijo}qr https://ejemplo.com*, o responde a un mensaje.",
+    "muyLargo": "Máximo {maximo} letras, para que se pueda escanear.",
+    "listo": "🔳 Aquí está tu QR, {usuario}"
+  },
+
+  "leerqr": {
+    "sinFoto": "Envía una foto del QR con *{prefijo}leerqr*, o responde a una 📷",
+    "noVeo": "No encontré un código en esa foto. Que salga completo, enfocado y con buena luz 🔎",
+    "titulo": "Código leído",
+    "tipos": {
+      "enlace": "🔗 Enlace de *{dominio}*",
+      "wifi": "📶 Red wifi: *{red}*\n🔑 Clave: {clave}",
+      "pago": "💸 Código de pago a nombre de *{nombre}*",
+      "contacto": "👤 Contacto",
+      "codigo": "📦 Código de barras",
+      "texto": "📝 Texto"
+    },
+    "cuidado": "⚠️ Revisa que conozcas la página antes de abrirla."
+  },
+
+  "grupo": {
+    "info": {
+      "tipo": "info",
+      "titulo": "{nombre}",
+      "texto": [
+        "👥 Personas: {personas}",
+        "⭐ Admins: {admins}",
+        "📅 Creado: {creado}",
+        "💬 Escriben: {escriben}",
+        "⚙️ Editan los datos: {editan}",
+        "",
+        "{descripcion}"
+      ]
+    },
+    "cerrado": {
+      "tipo": "permiso",
+      "titulo": "Grupo cerrado",
+      "texto": ["Por ahora solo escriben los admins 🤐"]
+    },
+    "abierto": {
+      "tipo": "exito",
+      "titulo": "Grupo abierto",
+      "texto": ["Ya pueden escribir todos 🗣️"]
+    },
+    "yaCerrado": "El grupo ya está cerrado.",
+    "yaAbierto": "El grupo ya está abierto.",
+    "link": {
+      "tipo": "info",
+      "titulo": "Enlace del grupo",
+      "texto": ["{enlace}"]
+    },
+    "linkNuevo": {
+      "tipo": "exito",
+      "titulo": "Enlace nuevo",
+      "texto": ["El anterior ya no sirve ♻️", "{enlace}"]
+    },
+    "fuera": {
+      "tipo": "exito",
+      "titulo": "Fuera del grupo",
+      "texto": ["🦶 {personas}", "Que le vaya bien 👋"]
+    },
+    "ascendido": {
+      "tipo": "exito",
+      "titulo": "Nuevo admin",
+      "texto": ["⭐ {persona} ahora es admin."]
+    },
+    "degradado": {
+      "tipo": "aviso",
+      "titulo": "Ya no es admin",
+      "texto": ["⬇️ {persona} vuelve a ser miembro."]
+    },
+    "todos": {
+      "tipo": "aviso",
+      "titulo": "Atención todos",
+      "texto": ["📣 {mensaje}"]
+    },
+    "todosSinTexto": "¡Pilas, los necesitan en el grupo!",
+    "aQuien": "¿A quién? Menciónalo con @ o responde a su mensaje.",
+    "soloUno": "De a uno, por favor.",
+    "muchos": "Máximo 5 personas a la vez.",
+    "noAlBot": "A mí no me metas 😾",
+    "noAlDueno": "A mi dueño no lo saco 👑",
+    "noAdmins": "Es admin. Primero quítale el cargo con *{prefijo}demote*.",
+    "yaEsAdmin": "Esa persona ya es admin.",
+    "noEsAdmin": "Esa persona no es admin.",
+    "esCreador": "Es quien creó el grupo, no se le puede quitar.",
+    "queBorro": "Responde al mensaje que quieres borrar.",
+    "necesitoAdmin": "Para borrar mensajes de otros necesito ser admin.",
+    "noSePudo": "WhatsApp no me dejó hacerlo."
+  },
+
+  "reiniciar": {
+    "tipo": "aviso",
+    "titulo": "Ya vuelvo",
+    "texto": [
+      "🔄 Me reinicio y regreso en unos segundos."
+    ]
+  }
 }

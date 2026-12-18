@@ -9,13 +9,21 @@ export const grupos = {
     const g = guardados.get(id)
     return g && Date.now() - g.fecha < DURACION_MS ? g.datos : undefined
   },
+  recordar(datos, id = datos.id) {
+    guardados.set(id, { datos, fecha: Date.now() })
+  },
+  olvidar(id) {
+    guardados.delete(id)
+  },
   async datos(sock, id) {
     const datos = this.enMemoria(id) ?? (await sock.groupMetadata(id))
-    if (guardados.get(id)?.datos !== datos) guardados.set(id, { datos, fecha: Date.now() })
+    if (guardados.get(id)?.datos !== datos) this.recordar(datos, id)
     return datos
   },
-  async nombre(sock, id) {
-    return (await this.datos(sock, id).catch(() => undefined))?.subject || 'Grupo'
+  // Para la terminal: nunca falla, aunque WhatsApp no responda
+  async ficha(sock, id) {
+    const datos = await this.datos(sock, id).catch(() => undefined)
+    return { idChat: id, esGrupo: true, chat: datos?.subject || 'Grupo', personas: datos?.participants.length }
   },
   async esAdmin(sock, id, identidades) {
     const ids = identidades.map(jidNormalizedUser)

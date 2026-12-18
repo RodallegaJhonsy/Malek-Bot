@@ -1,4 +1,4 @@
-import { getContentType, isJidGroup, isPnUser, jidDecode, normalizeMessageContent } from 'baileys'
+import { extractMessageContent, getContentType, isJidGroup, isPnUser, jidDecode, normalizeMessageContent } from 'baileys'
 
 const tipos = {
   imageMessage: '📷 Foto',
@@ -23,11 +23,32 @@ export function leerTexto(mensaje) {
     c?.videoMessage?.caption || c?.documentMessage?.caption || '').trim()
 }
 
+const reloj = s => (s ? ` ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : '')
+
+// Dato extra según el tipo: duración, nombre del archivo, pregunta de la encuesta...
+function detalle(tipo, c) {
+  if (tipo === 'audioMessage' || tipo === 'videoMessage' || tipo === 'ptvMessage') return reloj(c.seconds)
+  if (tipo === 'documentMessage') return c.fileName ? ` ${c.fileName}` : ''
+  if (tipo === 'contactMessage') return c.displayName ? ` ${c.displayName}` : ''
+  if (tipo?.startsWith('pollCreation')) return c.name ? ` ${c.name}` : ''
+  if (tipo === 'stickerMessage') return c.isAnimated ? ' animado' : ''
+  return ''
+}
+
 // Resumen para la terminal. Devuelve '' en avisos internos de WhatsApp (reacciones, borrados...)
 export function describir(mensaje) {
-  const etiqueta = tipos[getContentType(normalizeMessageContent(mensaje))]
+  const contenido = normalizeMessageContent(mensaje)
+  const tipo = getContentType(contenido)
+  const etiqueta = tipos[tipo] && tipos[tipo] + detalle(tipo, contenido[tipo])
   const texto = leerTexto(mensaje)
   return etiqueta && texto ? `${etiqueta}: ${texto}` : etiqueta || texto
+}
+
+// El mensaje al que están respondiendo, si hay uno
+export function describirCitado(mensaje) {
+  const contenido = extractMessageContent(mensaje)
+  const citado = contenido?.[getContentType(contenido)]?.contextInfo?.quotedMessage
+  return citado ? describir(citado) || 'un mensaje' : ''
 }
 
 // WhatsApp puede identificar a alguien con un LID (anónimo) en vez de su número.
@@ -39,4 +60,10 @@ export function identidades(key) {
 
 export function numeroDe(key) {
   return jidDecode(identidades(key).find(isPnUser))?.user
+}
+
+// El texto del mensaje al que están respondiendo
+export function textoCitado(msg) {
+  const contenido = extractMessageContent(msg.message)
+  return leerTexto(contenido?.[getContentType(contenido)]?.contextInfo?.quotedMessage)
 }

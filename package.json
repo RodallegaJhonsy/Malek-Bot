@@ -6,7 +6,8 @@
   "type": "module",
   "main": "src/index.js",
   "scripts": {
-    "start": "node src/index.js",
+    "start": "node src/encender.js",
+    "vincular": "node src/index.js --vincular",
     "nuevo": "node herramientas/nuevo.js",
     "revisar": "node herramientas/revisar.js"
   },
@@ -14,7 +15,11 @@
     "node": ">=20.12.0"
   },
   "dependencies": {
+    "@resvg/resvg-wasm": "^2.6.2",
     "baileys": "^7.2.4",
-    "pino": "^9.6.0"
+    "fflate": "^0.8.4",
+    "pdf-lib": "^1.17.1",
+    "pino": "^9.6.0",
+    "zxing-wasm": "^3.1.9"
   }
 }
