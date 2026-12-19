@@ -1,15 +1,12 @@
 import { abrirPartida, leerContenido, partidaDe, sinRepetir } from '../../nucleo/juegos.js'
 import * as consola from '../../utilidades/consola.js'
 import { dibujarSvg, FUENTE } from '../../utilidades/dibujo.js'
+import { sinTildes } from '../../utilidades/textos.js'
 
 const INTENTOS = 6
 const MINUTOS = 10
 const COLOR = { bien: '#2fa35b', casi: '#e0a526', mal: '#4a4e5c', vacio: '#242733', borde: '#3a3f50', tecla: '#6d7387' }
 const TECLADO = ['qwertyuiop', 'asdfghjklñ', 'zxcvbnm']
-
-// Minúsculas y sin tildes, pero la ñ se queda
-const limpiar = t =>
-  t.trim().toLowerCase().normalize('NFD').replace(/n\u0303/g, 'ñ').replace(/\p{M}/gu, '')
 
 // bien: en su lugar · casi: está en otro lugar · mal: no está
 function calificar(intento, secreta) {
@@ -68,7 +65,7 @@ export default {
       if (datos[0]) return abierta.recibir({ ...ctx, texto: datos[0], reaccionar: async () => {} })
       return abierta.mostrar(responder)
     }
-    if (datos[0]) fallar(frase('juegos.sinPartida'))
+    if (datos[0]) fallar(frase('juegos.sinPalabra'))
 
     const { secretas, validas } = await leerContenido('palabras')
     const existen = new Set(validas.split(' '))
@@ -83,8 +80,9 @@ export default {
     const partida = abrirPartida(chat, 'palabra', {
       segundos: MINUTOS * 60,
       alVencer: () => sock.sendMessage(chat, { text: frase('juegos.palabraVencio', { secreta: secreta.toUpperCase() }) }),
+      rendir: () => frase('juegos.rendicion', { secreta: secreta.toUpperCase() }),
       async alResponder(r) {
-        const intento = limpiar(r.texto)
+        const intento = sinTildes(r.texto)
         if (!/^[a-zñ]+$/.test(intento)) return // un comentario, no un intento
         const avisar = async texto => partida.escuchar(await r.responder(texto))
         if (intento.length !== 5) return avisar(frase('juegos.cincoLetras'))
@@ -106,7 +104,6 @@ export default {
       }
     })
     partida.mostrar = responder => enviar(responder, frase('juegos.palabra', { quedan: INTENTOS - juego.intentos.length }))
-    partida.secreta = secreta
     await partida.mostrar(responder).catch(e => { partida.terminar(); throw e })
   }
 }

@@ -54,36 +54,47 @@ export const letraDe = t => /^\s*([a-d])\s*[).]?\s*$/i.exec(t)?.[1].toUpperCase(
 
 // ── Partidas ──
 const partidas = new Map()
+const partidasDe = chat => [...partidas].filter(([id]) => id.startsWith(`${chat}|`)).map(([, p]) => p)
 
 export const partidaDe = (chat, tipo) => partidas.get(`${chat}|${tipo}`)
 
+// De cada tipo solo cabe una partida por chat. Tipos: "rapido" (preguntas con reloj), "grupo" (partidas largas
+// entre todos), "palabra", "tictactoe" y los personales, que llevan el nombre del juego y de quien juega.
+export function exigirCupo(chat, tipo) {
+  if (partidaDe(chat, tipo)) throw new Problema(tipo === 'rapido' ? 'juegos.yaHayUno' : 'juegos.yaHayPartida')
+}
+
 // Para no gastar una pregunta si ya hay una ronda en curso
 export function exigirLibre(chat) {
-  if (partidaDe(chat, 'rapido')) throw new Problema('juegos.yaHayUno')
+  exigirCupo(chat, 'rapido')
 }
 
 // Abre una partida que escucha las respuestas a sus mensajes.
 //   alResponder(r): r trae { texto, autor, usuario, responder, reaccionar, frase }
 //   alVencer(): se acabó el tiempo
-//   sueltas(texto): true si ese texto vale aunque no esté respondiendo al mensaje
-export function abrirPartida(chat, tipo, { segundos, alResponder, alVencer, sueltas }) {
+//   sueltas(texto, r): true si ese texto vale aunque no esté respondiendo al mensaje
+//   rendir(r): qué mostrar si alguien usa !rendirse; null si esa persona no puede rendirse
+export function abrirPartida(chat, tipo, { segundos, alResponder, alVencer, sueltas, rendir }) {
   const id = `${chat}|${tipo}`
-  if (partidas.has(id)) throw new Problema('juegos.yaHayUno')
+  exigirCupo(chat, tipo)
   let reloj
   const pendientes = []
   const partida = {
+    tipo,
     viva: true,
     mensajes: new Set(),
     sueltas,
+    rendir,
     fila: Promise.resolve(),
     escuchar: m => { if (m?.key?.id) partida.mensajes.add(m.key.id) },
-    renovar() {
+    // Vuelve a empezar el reloj, con el mismo tiempo o con otro
+    renovar(tiempo = segundos) {
       clearTimeout(reloj)
       reloj = setTimeout(() => {
         if (!partida.viva) return
         partida.terminar()
         Promise.resolve(alVencer()).catch(e => consola.error('Error al terminar un juego', e))
-      }, segundos * 1000)
+      }, tiempo * 1000)
     },
     // Hace algo dentro de unos segundos, solo si la partida sigue
     despues(espera, accion) {
@@ -110,13 +121,55 @@ export function abrirPartida(chat, tipo, { segundos, alResponder, alVencer, suel
 
 // Le pasa una respuesta al juego que la espera. Devuelve false si no era para ningún juego.
 export async function atenderJuegos(r) {
-  for (const [id, partida] of partidas) {
-    if (!id.startsWith(`${r.chat}|`)) continue
-    if (!partida.mensajes.has(r.citado) && !(r.citado === undefined && partida.sueltas?.(r.texto))) continue
-    await partida.recibir(r)
-    return true
+  // Las preguntas con reloj van primero: una "a" suelta es para la trivia antes que para el ahorcado
+  const delChat = partidasDe(r.chat).sort((a, b) => (b.tipo === 'rapido') - (a.tipo === 'rapido'))
+  const partida = r.citado === undefined
+    ? delChat.find(p => p.sueltas?.(r.texto, r))
+    : delChat.find(p => p.mensajes.has(r.citado))
+  if (!partida) return false
+  await partida.recibir(r)
+  return true
+}
+
+// Termina la partida más reciente que esa persona pueda abandonar
+export async function rendirse(r) {
+  for (const partida of partidasDe(r.chat).reverse()) {
+    const final = await partida.rendir?.(r)
+    if (!final || !partida.viva) continue
+    partida.terminar()
+    return final
   }
-  return false
+}
+
+// Puntos de una partida: marcador.sumar(r), marcador.podio()
+const MEDALLAS = ['🥇', '🥈', '🥉', '▫️', '▫️']
+export function crearMarcador() {
+  const puntos = new Map()
+  const orden = () => [...puntos.values()].filter(p => p.puntos > 0).sort((a, b) => b.puntos - a.puntos)
+  return {
+    sumar({ autor, usuario }, cuantos = 1) {
+      const p = puntos.get(autor) ?? { puntos: 0 }
+      puntos.set(autor, { usuario, puntos: p.puntos + cuantos })
+    },
+    podio: () => orden().slice(0, 5).map((p, i) => `${MEDALLAS[i]} ${p.usuario}: *${p.puntos}*`).join('\n'),
+    // Quien va ganando; si hay empate, nadie
+    lider() {
+      const [a, b] = orden()
+      return a && a.puntos !== b?.puntos ? a.usuario : undefined
+    }
+  }
+}
+
+// Guarda la mejor marca de cada chat. Devuelve { nuevo, usuario, puntos } con la marca vigente
+export async function anotarRecord(chat, juego, usuario, puntos) {
+  almacen ??= abrirAlmacen('juegos', { vistas: {} })
+  const delChat = ((almacen.datos.records ??= {})[chat] ??= {})
+  const nuevo = puntos > (delChat[juego]?.puntos ?? 0)
+  if (nuevo) {
+    delChat[juego] = { usuario, puntos }
+    await almacen.guardar()
+  }
+  return { nuevo, ...(delChat[juego] ?? { usuario, puntos: 0 }) }
 }
 
 // Ronda de una sola pregunta contra el reloj. Solo puede haber una a la vez en cada chat.

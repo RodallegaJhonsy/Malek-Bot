@@ -15,7 +15,7 @@ src/
   comandos/         cada carpeta es una categoría del menú
     general/        menu, ping
     admin/          info, kick, open, close, link, resetlink, promote, demote, delete, tagall
-    juegos/         dado, moneda, bandera, trivia, idioma, palabra, rendirse, pixel, zoom, mapamundi, intruso, estimacion, conexiones, jeroglifico
+    juegos/         dado, moneda, bandera, trivia, idioma, palabra, rendirse, pixel, zoom, mapamundi, intruso, estimacion, conexiones, jeroglifico, ahorcado, anagrama, definicion, rapidez, sopa, asociacion, tictactoe, mayor, dados21, caminominado
     tools/          sticker, toimg, ttp, tomp3, tts, comprimir, qr, leerqr, recordatorio, recordatorios, hecho, cancelar
     dueno/          reiniciar
   nucleo/           el motor: conexión, permisos, recarga (no hace falta tocarlo)
@@ -54,12 +54,24 @@ La persona se señala con @, respondiendo a su mensaje o con su número completo
 | `!estimacion` | se escribe un número ("1.500", "3 millones"); a los 30 segundos gana el más cercano |
 | `!conexiones` | qué tienen en común las cuatro palabras; a los 20 segundos sale una pista |
 | `!jeroglifico` | refranes, películas y más con emojis; a los 20 segundos sale una pista |
+| `!ahorcado` | se escribe una letra o la palabra completa; 6 fallos entre todos |
+| `!anagrama` | ordenar las letras; vale cualquier palabra de 5 letras que exista con esas letras |
+| `!definicion` | adivinar la palabra por su significado |
+| `!rapidez` | 5 preguntas de 10 segundos; gana quien sume más |
+| `!sopa` | 6 palabras de un tema en 4 minutos |
+| `!asociacion` | cadena de palabras relacionadas. `duda` hace que Gemini revise la última (3 por partida) |
+| `!tictactoe` | contra el bot (`facil`, normal o `dificil`) o contra alguien: `!tictactoe @amigo`. Se juega con números |
+| `!mayor` | racha personal; guarda el récord del grupo |
+| `!dados21` | mano personal contra el bot: `otro` o `planto` |
+| `!caminominado` | 6 filas con trampas y 4 vidas entre todos |
 
-`!bandera facil` o `!bandera dificil` elige el nivel; también sirve con `!idioma`, `!trivia`, `!pixel`, `!zoom`, `!mapamundi` e `!intruso`.
+En estos diez no hace falta responder al mensaje: basta con escribir en el chat. `!rendirse` termina las partidas largas. Caben a la vez una pregunta con reloj, una partida de grupo (ahorcado, sopa, asociación o camino), una de tres en raya y las personales de cada quien.
+
+`!bandera facil` o `!bandera dificil` elige el nivel; también sirve con `!idioma`, `!trivia`, `!pixel`, `!zoom`, `!mapamundi`, `!intruso`, `!anagrama` y `!tictactoe`.
 
 **No se repiten:** cada grupo tiene su propia baraja por juego, y nada vuelve a salir hasta que se acabe toda. Se guarda en `datos/juegos.json`.
 
-**Agregar contenido:** edita los archivos de `contenido/` y ejecuta `npm run revisar`. En `trivia.json`, cada línea es una pregunta con su respuesta correcta y tres incorrectas. En `conexiones.json`, `claves` son las palabras que cuentan como acierto, y hacen falta al menos 5 `palabras`. En `categorias.json` (para `!intruso`), las categorías de la misma `familia` se mezclan en el nivel difícil. La lista de palabras válidas viene de [an-array-of-spanish-words](https://www.npmjs.com/package/an-array-of-spanish-words) (licencia MIT, Zeke Sikelianos). Las secretas son las más usadas en español, según wordfreq. Las licencias de los dibujos, el mapa y las ciudades están en `contenido/licencias.txt`. Las frases largas de los idiomas son de la Declaración Universal de los Derechos Humanos.
+**Agregar contenido:** edita los archivos de `contenido/` y ejecuta `npm run revisar`. En `trivia.json`, cada línea es una pregunta con su respuesta correcta y tres incorrectas. En `conexiones.json`, `claves` son las palabras que cuentan como acierto, y hacen falta al menos 5 `palabras`. `definiciones.json` alimenta `!definicion`, `!ahorcado` y `!anagrama`. En `categorias.json` (para `!intruso`, `!sopa` y `!ahorcado`), las categorías de la misma `familia` se mezclan en el nivel difícil. La lista de palabras válidas viene de [an-array-of-spanish-words](https://www.npmjs.com/package/an-array-of-spanish-words) (licencia MIT, Zeke Sikelianos). Las secretas son las más usadas en español, según wordfreq. Las licencias de los dibujos, el mapa y las ciudades están en `contenido/licencias.txt`. Las frases largas de los idiomas son de la Declaración Universal de los Derechos Humanos.
 
 ## Stickers
 

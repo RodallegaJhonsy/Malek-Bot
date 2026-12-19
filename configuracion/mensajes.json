@@ -16,7 +16,9 @@
     "sinPermiso": "🚫",
     "espera": "🐢",
     "noExiste": "❓",
-    "anotado": "📝"
+    "anotado": "📝",
+    "repetido": "🔁",
+    "explota": "💥"
   },
 
   "tarjetas": {
@@ -514,6 +516,343 @@
       ]
     },
     "jeroglificoPista": "💡 *Pista*\n\n{emojis}\n```{pista}```\n\n> Quedan *{segundos} segundos*. Responde a este mensaje",
+    "yaHayPartida": "Ya hay una partida en curso. Termínenla o usen *{prefijo}rendirse* 🎮",
+    "recordNuevo": "🏅 ¡Nuevo récord del grupo!",
+    "record": "🏅 Récord del grupo: *{puntos}*, de {usuario}",
+    "ahorcado": {
+      "tipo": "juego",
+      "titulo": "El ahorcado",
+      "texto": [
+        "💡 *{pista}*",
+        "",
+        "> ❤️ Pueden fallar *{quedan} veces*",
+        "> 💬 _Escriban una letra. Si ya la saben, la palabra completa_"
+      ]
+    },
+    "ahorcadoSigue": "💡 *{pista}*\n> ❤️ Intentos que quedan: *{quedan}*",
+    "ahorcadoGano": {
+      "tipo": "gano",
+      "titulo": "¡{usuario} lo salvó!",
+      "texto": [
+        "Era *{palabra}*"
+      ]
+    },
+    "ahorcadoPerdio": {
+      "tipo": "perdio",
+      "titulo": "Ahorcado",
+      "texto": [
+        "La palabra era *{palabra}*"
+      ]
+    },
+    "ahorcadoFin": {
+      "tipo": "perdio",
+      "titulo": "Fin de la partida",
+      "texto": [
+        "La palabra era *{palabra}*"
+      ]
+    },
+    "anagrama": {
+      "tipo": "juego",
+      "titulo": "Anagrama",
+      "texto": [
+        "Ordena las *{letras} letras* y descubre la palabra",
+        "",
+        "> ⏱️ *{segundos} segundos*  ·  {nivel}",
+        "> 💬 _Escribe la palabra_"
+      ]
+    },
+    "anagramaPista": "💡 *Pista:* empieza por *{primera}* y termina en *{ultima}*\n> Quedan *{segundos} segundos*",
+    "asociacion": {
+      "tipo": "juego",
+      "titulo": "Asociación rápida",
+      "texto": [
+        "La primera palabra es:",
+        "*💭 {palabra}*",
+        "",
+        "> 💬 _Escriban UNA palabra relacionada con la última. Cada una da un punto_",
+        "> 🔁 _Sin repetir palabras ni jugar dos veces seguidas_",
+        "> 🤔 _¿No tiene nada que ver? Escribe *duda* y la IA decide ({dudas} por partida)_",
+        "> ⏱️ _Cada vez hay menos tiempo_"
+      ]
+    },
+    "asociacionVale": {
+      "tipo": "info",
+      "titulo": "Sí tiene que ver",
+      "texto": [
+        "*{anterior}* → *{palabra}*",
+        "{motivo}",
+        "",
+        "▸ Sigan con: *{palabra}*",
+        "⏱️ {segundos} segundos  ·  dudas: {quedan}"
+      ]
+    },
+    "asociacionNoVale": {
+      "tipo": "aviso",
+      "titulo": "No vale",
+      "texto": [
+        "*{anterior}* → ~{palabra}~",
+        "{motivo}",
+        "➕ Un punto para {usuario}",
+        "",
+        "▸ Vuelvan a: *{actual}*",
+        "⏱️ {segundos} segundos  ·  dudas: {quedan}"
+      ]
+    },
+    "asociacionSinDudas": "Ya usaron todas las dudas. ¡Sigan! 💭",
+    "asociacionSinJuez": "La IA no pudo revisar, así que *{ultima}* vale. ¡Sigan! ⏱️ {segundos} segundos",
+    "asociacionGano": {
+      "tipo": "gano",
+      "titulo": "¡Ganó {usuario}!",
+      "texto": [
+        "🔗 Encadenaron *{total}* palabras. La última: *{ultima}*",
+        "",
+        "{podio}"
+      ]
+    },
+    "asociacionEmpate": {
+      "tipo": "gano",
+      "titulo": "¡Empate!",
+      "texto": [
+        "🔗 Encadenaron *{total}* palabras. La última: *{ultima}*",
+        "",
+        "{podio}"
+      ]
+    },
+    "asociacionNadie": {
+      "tipo": "perdio",
+      "titulo": "Se acabó el tiempo",
+      "texto": [
+        "Nadie siguió la cadena"
+      ]
+    },
+    "rapidez": {
+      "tipo": "juego",
+      "titulo": "Reflejos mentales",
+      "texto": [
+        "*{rondas} preguntas*, {segundos} segundos cada una",
+        "",
+        "> ⚡ _El primero que escriba la respuesta se lleva el punto_",
+        "> 🚦 _Empieza en {descanso} segundos…_"
+      ]
+    },
+    "rapidezPregunta": "⚡ *Pregunta {ronda} de {rondas}*\n\n*{pregunta}*\n\n> ⏱️ {segundos} segundos",
+    "rapidezTiempo": "⏰ Nadie llegó a tiempo. Era *{respuesta}*",
+    "rapidezGano": {
+      "tipo": "gano",
+      "titulo": "¡{usuario} es el más rápido!",
+      "texto": [
+        "{podio}"
+      ]
+    },
+    "rapidezEmpate": {
+      "tipo": "gano",
+      "titulo": "¡Empate!",
+      "texto": [
+        "{podio}"
+      ]
+    },
+    "rapidezNadie": {
+      "tipo": "perdio",
+      "titulo": "Nadie sumó puntos",
+      "texto": [
+        "Hay que calentar esos reflejos 🐢"
+      ]
+    },
+    "definicion": {
+      "tipo": "juego",
+      "titulo": "¿Qué significa?",
+      "texto": [
+        "{tema}",
+        "",
+        "*{definicion}*",
+        "",
+        "> 🔤 *{letras} letras*  ·  ⏱️ *{segundos} segundos*",
+        "> 💬 _Escribe la palabra_"
+      ]
+    },
+    "definicionPista": "💡 *Pista*\n```{pista}```\n> Quedan *{segundos} segundos*",
+    "sopa": {
+      "tipo": "juego",
+      "titulo": "Sopa de letras",
+      "texto": [
+        "Tema: *{que}*",
+        "",
+        "{lista}",
+        "",
+        "> ⏱️ *{minutos} minutos* para todas",
+        "> 💬 _Escriban las palabras que encuentren_"
+      ]
+    },
+    "sopaSigue": "🔎 *{usuario}* encontró *{palabra}*\n\n{lista}\n\n> Faltan *{faltan}*",
+    "sopaGano": {
+      "tipo": "gano",
+      "titulo": "¡Sopa completa!",
+      "texto": [
+        "{podio}"
+      ]
+    },
+    "sopaTiempo": {
+      "tipo": "perdio",
+      "titulo": "Fin de la sopa",
+      "texto": [
+        "{lista}",
+        "",
+        "{podio}"
+      ]
+    },
+    "tictactoe": {
+      "tipo": "juego",
+      "titulo": "Tres en raya",
+      "texto": [
+        "❌ {x}",
+        "⭕ {o}",
+        "",
+        "> {ficha} Empieza *{turno}*",
+        "> 💬 _Escribe el número de la casilla. {minutos} minutos por jugada_"
+      ]
+    },
+    "tictactoeSigue": "{ficha} Le toca a *{turno}*\n> Escribe el número de la casilla",
+    "tictactoeGano": {
+      "tipo": "gano",
+      "titulo": "¡Tres en raya!",
+      "texto": [
+        "🏆 Ganó *{ganador}*"
+      ]
+    },
+    "tictactoePerdio": {
+      "tipo": "perdio",
+      "titulo": "Te ganó el bot",
+      "texto": [
+        "¿Revancha? *{prefijo}tictactoe*"
+      ]
+    },
+    "tictactoeEmpate": {
+      "tipo": "info",
+      "titulo": "Empate",
+      "texto": [
+        "Nadie hizo línea 🤝"
+      ]
+    },
+    "tictactoeTiempo": {
+      "tipo": "perdio",
+      "titulo": "Se acabó el tiempo",
+      "texto": [
+        "*{turno}* no jugó. Gana *{ganador}*"
+      ]
+    },
+    "tictactoeRendicion": {
+      "tipo": "perdio",
+      "titulo": "Se rindió",
+      "texto": [
+        "Gana *{ganador}*"
+      ]
+    },
+    "tictactoeSolo": "No puedes jugar contra ti. Menciona a otra persona o escribe solo *{prefijo}tictactoe* para jugar contra mí 🤖",
+    "tictactoeNoEsta": "No encontré a esa persona en el grupo. Señálala con @ 👥",
+    "mayor": {
+      "tipo": "juego",
+      "titulo": "¿Mayor o menor?",
+      "texto": [
+        "Va *{numero}*. Los números van de 1 a 100",
+        "",
+        "> 💬 _{usuario}, escribe *mayor* o *menor*_",
+        "> ⏱️ _{segundos} segundos por jugada_"
+      ]
+    },
+    "mayorSigue": "✅ ¡Bien, {usuario}! Racha: *{racha}*\n> ¿El siguiente será *mayor* o *menor* que *{numero}*?",
+    "mayorFin": {
+      "tipo": "perdio",
+      "titulo": "Fin de la racha",
+      "texto": [
+        "Salió *{numero}*",
+        "🔥 {usuario} acertó *{racha}*",
+        "{record}"
+      ]
+    },
+    "mayorTiempo": {
+      "tipo": "perdio",
+      "titulo": "Fin de la partida",
+      "texto": [
+        "🔥 {usuario} acertó *{racha}*",
+        "{record}"
+      ]
+    },
+    "dados21": {
+      "tipo": "juego",
+      "titulo": "Veintiuno",
+      "texto": [
+        "Llevas *{total}*. Acércate a 21 sin pasarte",
+        "",
+        "> 🎲 _{usuario}, escribe *otro* para lanzar otro dado_",
+        "> ✋ _o *planto* para quedarte así_",
+        "> ⏱️ _{segundos} segundos por jugada_"
+      ]
+    },
+    "dados21Sigue": "🎲 {usuario}, llevas *{total}*\n> ¿*otro* o *planto*?",
+    "dados21Gano": {
+      "tipo": "gano",
+      "titulo": "¡{usuario} gana!",
+      "texto": [
+        "*{total}* contra *{banca}*"
+      ]
+    },
+    "dados21Perdio": {
+      "tipo": "perdio",
+      "titulo": "Gana el bot",
+      "texto": [
+        "*{total}* contra *{banca}*"
+      ]
+    },
+    "dados21Empate": {
+      "tipo": "info",
+      "titulo": "Empate",
+      "texto": [
+        "Los dos con *{total}* 🤝"
+      ]
+    },
+    "dados21SePaso": {
+      "tipo": "perdio",
+      "titulo": "¡Te pasaste!",
+      "texto": [
+        "{usuario} llegó a *{total}*"
+      ]
+    },
+    "camino": {
+      "tipo": "juego",
+      "titulo": "Camino peligroso",
+      "texto": [
+        "Crucen las *{filas} filas*, de abajo hacia arriba",
+        "",
+        "> 💣 _Trampas en esta fila: *{trampas}*. Más arriba hay más_",
+        "> ❤️ _Tienen *{vidas} vidas* entre todos_",
+        "> 💬 _Escriban la letra de una casilla_"
+      ]
+    },
+    "caminoSigue": "✅ *{usuario}* pasó a la fila *{fila}* de {filas}\n> 💣 Trampas aquí: *{trampas}*  ·  ❤️ Vidas: *{vidas}*",
+    "caminoTrampa": "💥 *{usuario}* pisó una trampa\n> 💣 Trampas que quedan en la fila: *{trampas}*  ·  ❤️ Vidas: *{vidas}*",
+    "caminoGano": {
+      "tipo": "gano",
+      "titulo": "¡Cruzaron el camino!",
+      "texto": [
+        "🏁 *{usuario}* dio el último paso",
+        "❤️ Vidas que sobraron: *{vidas}*"
+      ]
+    },
+    "caminoPerdio": {
+      "tipo": "perdio",
+      "titulo": "¡Boom!",
+      "texto": [
+        "💥 *{usuario}* pisó la última trampa",
+        "Llegaron hasta la fila *{fila}* de {filas}"
+      ]
+    },
+    "caminoTiempo": {
+      "tipo": "perdio",
+      "titulo": "Fin del camino",
+      "texto": [
+        "Llegaron hasta la fila *{fila}* de {filas}"
+      ]
+    },
     "yaHayUno": "Ya hay una pregunta en juego. ¡Respondan esa primero! ⏱️",
     "palabra": "*🔠 Palabra secreta*\n\n🟩 en su lugar\n🟨 está, pero en otro lugar\n⬛ no está\n\n> Responde a esta imagen con una palabra de *5 letras*\n> Intentos: *{quedan}*",
     "palabraSigue": "*{usuario}* lo intentó\n\n> Intentos que quedan: *{quedan}*\n> Respondan a esta imagen",
@@ -532,7 +871,8 @@
     "cincoLetras": "Tiene que ser una palabra de *5 letras* 🔠",
     "repetida": "*{intento}* ya la intentaron 🔁",
     "noExiste": "No conozco la palabra *{intento}*. No gasta intento 📖",
-    "sinPartida": "No hay una palabra en juego. Empieza con *{prefijo}palabra*."
+    "sinPalabra": "No hay una palabra en juego. Empieza con *{prefijo}palabra*.",
+    "sinPartida": "No hay una partida tuya o del grupo en juego 🎮"
   },
 
   "grupo": {

@@ -11,6 +11,10 @@ export function distancia(a, b) {
   return fila[b.length]
 }
 
+// "Árbol" -> "arbol". La ñ se queda, porque en los juegos es otra letra
+export const sinTildes = t =>
+  t.trim().toLowerCase().normalize('NFD').replace(/n\u0303/g, 'ñ').replace(/\p{M}/gu, '')
+
 // "¡Es la República Checa!" -> "republica checa"
 const SOBRAN = new Set(['el', 'la', 'los', 'las', 'de', 'del', 'y', 'es', 'un', 'una', 'creo', 'que', 'bandera', 'idioma'])
 export const normalizar = t =>

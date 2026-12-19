@@ -21,7 +21,7 @@ if (!soloMotor && !errores.length) {
 }
 if (!soloMotor) {
   const { leerContenido } = await import('../src/nucleo/juegos.js')
-  for (const nombre of ['banderas', 'idiomas', 'palabras', 'lugares', 'estimaciones', 'jeroglificos']) await probar(`contenido/${nombre}.json`, () => leerContenido(nombre))
+  for (const nombre of ['banderas', 'idiomas', 'palabras', 'lugares', 'estimaciones', 'jeroglificos', 'definiciones', 'rapidez']) await probar(`contenido/${nombre}.json`, () => leerContenido(nombre))
   for (const p of (await probar('contenido/trivia.json', () => leerContenido('trivia'))) ?? []) {
     const bien = p.pregunta && p.tema && ['facil', 'dificil'].includes(p.nivel) && new Set([p.correcta, ...(p.incorrectas ?? [])]).size === 4
     if (!bien) errores.push(`contenido/trivia.json: revisa la pregunta "${p.pregunta}"`)
