@@ -15,7 +15,7 @@ src/
   comandos/         cada carpeta es una categoría del menú
     general/        menu, ping
     admin/          info, kick, open, close, link, resetlink, promote, demote, delete, tagall
-    juegos/         dado, moneda, bandera, trivia, idioma, palabra, rendirse, pixel, zoom, mapamundi, intruso, estimacion, conexiones, jeroglifico, ahorcado, anagrama, definicion, rapidez, sopa, asociacion, tictactoe, mayor, dados21, caminominado
+    juegos/         dado, moneda, bandera, trivia, idioma, palabra, rendirse, pixel, zoom, mapamundi, intruso, estimacion, conexiones, jeroglifico, ahorcado, anagrama, definicion, rapidez, sopa, asociacion, tictactoe, mayor, dados21, caminominado, candado, detecta, tormenta, intruso2, desaparecido, donde, famoso, cancion, marca, app, penales, stop, damas
     tools/          sticker, toimg, ttp, tomp3, tts, comprimir, qr, leerqr, recordatorio, recordatorios, hecho, cancelar
     dueno/          reiniciar
   nucleo/           el motor: conexión, permisos, recarga (no hace falta tocarlo)
@@ -64,14 +64,26 @@ La persona se señala con @, respondiendo a su mensaje o con su número completo
 | `!mayor` | racha personal; guarda el récord del grupo |
 | `!dados21` | mano personal contra el bot: `otro` o `planto` |
 | `!caminominado` | 6 filas con trampas y 4 vidas entre todos |
+| `!candado` | clave de 4 números sin repetir, en 7 intentos |
+| `!detecta` | diferencias entre dos cuadros de dibujos; se escribe la casilla (`B3`) |
+| `!tormenta` | 10 desafíos en 75 segundos, entre todos. `paso` salta uno |
+| `!intruso2` | el emoji diferente entre 64; se escribe fila y columna (`3 5`) |
+| `!desaparecido` | memorizar emojis; el bot los oculta y pregunta cuál falta |
+| `!donde` | foto real de un lugar, con opciones (`facil`) o escribiendo (`dificil`). Necesita internet |
+| `!famoso`, `!cancion`, `!marca`, `!app` | adivinar con 4 pistas |
+| `!penales` | tanda de 5 tiros contra el bot; zonas del 1 al 6 |
+| `!stop` | 5 categorías con una letra, en un solo mensaje. Gemini revisa las respuestas (4 por partida) |
+| `!damas` | contra el bot (`facil`, normal, `dificil`) o `!damas @amigo`. `grande` usa tablero de 8×8 |
 
-En estos diez no hace falta responder al mensaje: basta con escribir en el chat. `!rendirse` termina las partidas largas. Caben a la vez una pregunta con reloj, una partida de grupo (ahorcado, sopa, asociación o camino), una de tres en raya y las personales de cada quien.
+**Damas:** las fichas avanzan una casilla en diagonal y comen saltando. Comer no es obligatorio, pero si la misma ficha puede seguir, sigue. Al llegar al otro lado es reina y va en las cuatro direcciones. Pierde quien se quede sin fichas o sin jugadas.
 
-`!bandera facil` o `!bandera dificil` elige el nivel; también sirve con `!idioma`, `!trivia`, `!pixel`, `!zoom`, `!mapamundi`, `!intruso`, `!anagrama` y `!tictactoe`.
+Casi ninguno de estos necesita que se responda al mensaje responder al mensaje: basta con escribir en el chat. `!rendirse` termina las partidas largas. Caben a la vez una pregunta con reloj, una partida de grupo (ahorcado, sopa, asociación, camino, candado, detecta o stop), una de tres en raya, una de damas y las personales de cada quien.
+
+`!bandera facil` o `!bandera dificil` elige el nivel; también sirve con `!idioma`, `!trivia`, `!pixel`, `!zoom`, `!mapamundi`, `!intruso`, `!anagrama`, `!detecta`, `!desaparecido`, `!donde`, `!tictactoe` y `!damas`.
 
 **No se repiten:** cada grupo tiene su propia baraja por juego, y nada vuelve a salir hasta que se acabe toda. Se guarda en `datos/juegos.json`.
 
-**Agregar contenido:** edita los archivos de `contenido/` y ejecuta `npm run revisar`. En `trivia.json`, cada línea es una pregunta con su respuesta correcta y tres incorrectas. En `conexiones.json`, `claves` son las palabras que cuentan como acierto, y hacen falta al menos 5 `palabras`. `definiciones.json` alimenta `!definicion`, `!ahorcado` y `!anagrama`. En `categorias.json` (para `!intruso`, `!sopa` y `!ahorcado`), las categorías de la misma `familia` se mezclan en el nivel difícil. La lista de palabras válidas viene de [an-array-of-spanish-words](https://www.npmjs.com/package/an-array-of-spanish-words) (licencia MIT, Zeke Sikelianos). Las secretas son las más usadas en español, según wordfreq. Las licencias de los dibujos, el mapa y las ciudades están en `contenido/licencias.txt`. Las frases largas de los idiomas son de la Declaración Universal de los Derechos Humanos.
+**Agregar contenido:** edita los archivos de `contenido/` y ejecuta `npm run revisar`. En `trivia.json`, cada línea es una pregunta con su respuesta correcta y tres incorrectas. En `conexiones.json`, `claves` son las palabras que cuentan como acierto, y hacen falta al menos 5 `palabras`. `definiciones.json` alimenta `!definicion`, `!ahorcado` y `!anagrama`. `pistas.json` tiene las listas de famosos, canciones, marcas y apps, con 3 pistas de la más difícil a la más fácil. `fotos.json` guarda nombres de archivo de Wikimedia Commons. En `categorias.json` (para `!intruso`, `!sopa` y `!ahorcado`), las categorías de la misma `familia` se mezclan en el nivel difícil. La lista de palabras válidas viene de [an-array-of-spanish-words](https://www.npmjs.com/package/an-array-of-spanish-words) (licencia MIT, Zeke Sikelianos). Las secretas son las más usadas en español, según wordfreq. Las licencias de los dibujos, el mapa y las ciudades están en `contenido/licencias.txt`. Las frases largas de los idiomas son de la Declaración Universal de los Derechos Humanos.
 
 ## Stickers
 

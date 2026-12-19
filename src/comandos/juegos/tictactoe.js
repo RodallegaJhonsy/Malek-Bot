@@ -1,8 +1,7 @@
 import { abrirPartida, azar, elegir, exigirCupo } from '../../nucleo/juegos.js'
+import { prepararDuelo } from '../../nucleo/duelo.js'
 import * as consola from '../../utilidades/consola.js'
 import { COLOR, escrito, pantalla } from '../../utilidades/dibujo.js'
-import { identidades } from '../../utilidades/lectura.js'
-import { arroba, buscarPersonas, mismaPersona } from '../../utilidades/personas.js'
 
 const MINUTOS = 3
 const LINEAS = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]]
@@ -47,24 +46,14 @@ export default {
   uso: '[@amigo | facil | dificil]',
 
   async ejecutar(ctx) {
-    const { sock, msg, chat, autor, usuario, datos, datosGrupo, idsDelBot, responder, frase, fallar, ajustes } = ctx
+    const { sock, chat, responder, frase } = ctx
     exigirCupo(chat, 'tictactoe')
-    const gente = (await datosGrupo())?.participants ?? []
-    const mios = [autor, ...identidades(msg.key)]
-    let rival = buscarPersonas(gente, msg, datos)[0]
-    if (!rival && datos.some(d => d.startsWith('@'))) fallar(frase('juegos.tictactoeNoEsta'))
-    if (rival && mismaPersona(rival, mios)) fallar(frase('juegos.tictactoeSolo'))
-    if (rival && mismaPersona(rival, idsDelBot)) rival = undefined
-    const nivel = /^f[aá]cil/i.test(datos[0]) ? 'facil' : /^dif[ií]cil/i.test(datos[0]) ? 'dificil' : 'normal'
-
-    const nombres = { X: usuario, O: rival ? arroba(rival) : ajustes.nombreBot }
-    const mentions = rival ? [rival.id] : []
+    const duelo = await prepararDuelo(ctx)
+    const { contraBot, nivel, mentions } = duelo
+    const nombres = { X: duelo.nombres[1], O: duelo.nombres[2] }
+    const fichaDe = r => ({ 1: 'X', 2: 'O' })[duelo.ladoDe(r)]
     let tablero = Array(9).fill('')
     let turno = 'X'
-    const fichaDe = r => {
-      const ids = [r.autor, ...(r.ids ?? [])]
-      return ids.some(id => mios.includes(id)) ? 'X' : rival && mismaPersona(rival, ids) ? 'O' : undefined
-    }
     const imagen = async (clave, extra) => ({
       image: await dibujar(tablero), mimetype: 'image/png', mentions,
       caption: frase(`juegos.${clave}`, { x: nombres.X, o: nombres.O, turno: nombres[turno], ficha: turno === 'X' ? '❌' : '⭕', ...extra })
@@ -75,7 +64,7 @@ export default {
     const partida = abrirPartida(chat, 'tictactoe', {
       segundos: MINUTOS * 60,
       sueltas: (t, r) => /^\s*[1-9]\s*$/.test(t) && fichaDe(r) === turno,
-      rendir: r => fichaDe({ ...r, ids: identidades(r.msg.key) }) && imagen('tictactoeRendicion', { ganador: nombres[otro(fichaDe({ ...r, ids: identidades(r.msg.key) }))] }),
+      rendir: r => fichaDe(r) && imagen('tictactoeRendicion', { ganador: nombres[otro(fichaDe(r))] }),
       alVencer: async () => sock.sendMessage(chat, await imagen('tictactoeTiempo', { ganador: nombres[otro(turno)] })),
       async alResponder(r) {
         const casilla = Number(/^\s*([1-9])\s*$/.exec(r.texto)?.[1]) - 1
@@ -84,13 +73,13 @@ export default {
         if (suya !== turno) return r.reaccionar('espera')
         if (tablero[casilla]) return r.reaccionar('repetido')
         jugar(casilla)
-        if (!rival && !lineaDe(tablero) && libres(tablero).length) jugar(jugadaDelBot(tablero, nivel))
+        if (contraBot && !lineaDe(tablero) && libres(tablero).length) jugar(jugadaDelBot(tablero, nivel))
 
         const gano = lineaDe(tablero) && otro(turno)
         if (gano || !libres(tablero).length) {
           partida.terminar()
           consola.resultado('exito', 'juegos/tictactoe', gano ? `ganó ${nombres[gano]}` : 'empate')
-          const clave = !gano ? 'tictactoeEmpate' : gano === 'O' && !rival ? 'tictactoePerdio' : 'tictactoeGano'
+          const clave = !gano ? 'tictactoeEmpate' : gano === 'O' && contraBot ? 'tictactoePerdio' : 'tictactoeGano'
           return r.responder(await imagen(clave, { ganador: nombres[gano] }))
         }
         partida.escuchar(await r.responder(await imagen('tictactoeSigue')))

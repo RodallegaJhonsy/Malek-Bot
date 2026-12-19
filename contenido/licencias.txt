@@ -12,6 +12,9 @@ contenido/lugares.json
   Coordenadas de las ciudades: GeoNames, https://www.geonames.org (CC BY 4.0),
   a través de all-the-cities 3.1.0 (MIT). Los nombres se tradujeron al español.
 
+contenido/fotos.json
+  Solo guarda los nombres. Las fotos se descargan de Wikimedia Commons al jugar, y el bot muestra autor, licencia y enlace.
+
 MIT License
   Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
   documentation files (the "Software"), to deal in the Software without restriction, including without limitation
