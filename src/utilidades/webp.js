@@ -43,11 +43,15 @@ function crearExif({ id, paquete, autor, emojis }) {
   return Buffer.concat([cabeza, json])
 }
 
+const ES_ANIMADO = 0x02
 const TIENE_EXIF = 0x08
 const TIENE_TRANSPARENCIA = 0x10
 
+const VISIBLES = ['VP8X', 'ANIM', 'ANMF', 'ALPH', 'VP8 ', 'VP8L']
+
 export function firmarSticker(webp, datos, lado = 512) {
-  const partes = leerPartes(webp).filter(p => p.id !== 'EXIF')
+  // Solo lo que hace falta para verlo: con datos extra (perfiles, etiquetas de origen) WhatsApp no muestra el sticker
+  const partes = leerPartes(webp).filter(p => VISIBLES.includes(p.id))
   let cabecera = partes.find(p => p.id === 'VP8X')
   if (!cabecera) {
     // Un WebP simple no admite EXIF: se le agrega la cabecera extendida
@@ -59,7 +63,8 @@ export function firmarSticker(webp, datos, lado = 512) {
     partes.unshift(cabecera)
   }
   cabecera.datos = Buffer.from(cabecera.datos)
-  cabecera.datos[0] |= TIENE_EXIF
+  // Se conservan las marcas de animación y transparencia; las demás ya no aplican
+  cabecera.datos[0] = (cabecera.datos[0] & (ES_ANIMADO | TIENE_TRANSPARENCIA)) | TIENE_EXIF
   partes.push({ id: 'EXIF', datos: crearExif(datos) })
   return unirPartes(partes)
 }

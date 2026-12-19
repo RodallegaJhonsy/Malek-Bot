@@ -17,13 +17,13 @@ export async function aSticker(original, encuadre = 'completo') {
   const { datos, clase } = await usarFfmpeg(original, {
     admite: ['imagen', 'video'],
     extension: 'webp',
-    pesoMaximo: 900_000,
+    pesoMaximo: 480_000, // WhatsApp no acepta stickers animados de más de 500 KB
     intentos: clase => clase === 'imagen'
       ? [80, 40].map(q => ({
           opciones: ['-vf', ENCUADRES[encuadre], '-frames:v', '1', '-c:v', 'libwebp', '-q:v', String(q)]
         }))
-      : [[50, 12], [30, 10], [10, 8]].map(([q, fps]) => ({
-          segundos: 6,
+      : [[50, 12, 6], [30, 10, 6], [10, 8, 6], [10, 8, 3]].map(([q, fps, segundos]) => ({
+          segundos,
           opciones: ['-vf', `fps=${fps},${ENCUADRES[encuadre]}`, '-an', '-c:v', 'libwebp_anim', '-loop', '0', '-compression_level', '2', '-q:v', String(q)]
         }))
   })
