@@ -21,10 +21,21 @@ if (!soloMotor && !errores.length) {
 }
 if (!soloMotor) {
   const { leerContenido } = await import('../src/nucleo/juegos.js')
-  for (const nombre of ['banderas', 'idiomas', 'palabras']) await probar(`contenido/${nombre}.json`, () => leerContenido(nombre))
+  for (const nombre of ['banderas', 'idiomas', 'palabras', 'lugares', 'estimaciones', 'jeroglificos']) await probar(`contenido/${nombre}.json`, () => leerContenido(nombre))
   for (const p of (await probar('contenido/trivia.json', () => leerContenido('trivia'))) ?? []) {
     const bien = p.pregunta && p.tema && ['facil', 'dificil'].includes(p.nivel) && new Set([p.correcta, ...(p.incorrectas ?? [])]).size === 4
     if (!bien) errores.push(`contenido/trivia.json: revisa la pregunta "${p.pregunta}"`)
+  }
+  for (const c of (await probar('contenido/conexiones.json', () => leerContenido('conexiones'))) ?? []) {
+    if (!c.claves?.length || !(c.palabras?.length >= 5)) errores.push(`contenido/conexiones.json: "${c.respuesta}" necesita "claves" y 5 palabras`)
+  }
+  for (const c of (await probar('contenido/categorias.json', () => leerContenido('categorias'))) ?? []) {
+    if (!c.familia || !c.que || !(c.palabras?.length >= 3)) errores.push(`contenido/categorias.json: revisa "${c.que}"`)
+  }
+  const { leerDibujos } = await import('../src/utilidades/dibujo.js')
+  const dibujos = (await probar('recursos/dibujos.zip', () => leerDibujos())) ?? {}
+  for (const o of (await probar('contenido/objetos.json', () => leerContenido('objetos'))) ?? []) {
+    if (!dibujos[`${o.dibujo}.jpg`]) errores.push(`contenido/objetos.json: "${o.nombre}" usa un dibujo que no existe`)
   }
 }
 for (const e of errores) console.error(`✖ ${e}`)

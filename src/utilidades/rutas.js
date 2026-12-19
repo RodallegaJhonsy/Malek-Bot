@@ -8,6 +8,8 @@ export const rutas = {
   ajustes: `${raiz}configuracion/ajustes.json`,
   contenido: `${raiz}contenido`,
   stickersDeJuego: `${raiz}recursos/juegos`,
+  dibujos: `${raiz}recursos/dibujos.zip`,
+  mapa: `${raiz}recursos/mapa.json`,
   fuente: `${raiz}recursos/LilitaOne.ttf`,
   mensajes: `${raiz}configuracion/mensajes.json`,
   motor: [`${raiz}src/nucleo`, `${raiz}src/utilidades`, `${raiz}src/index.js`],

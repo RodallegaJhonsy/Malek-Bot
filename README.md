@@ -15,7 +15,7 @@ src/
   comandos/         cada carpeta es una categoría del menú
     general/        menu, ping
     admin/          info, kick, open, close, link, resetlink, promote, demote, delete, tagall
-    juegos/         dado, moneda, bandera, trivia, idioma, palabra, rendirse
+    juegos/         dado, moneda, bandera, trivia, idioma, palabra, rendirse, pixel, zoom, mapamundi, intruso, estimacion, conexiones, jeroglifico
     tools/          sticker, toimg, ttp, tomp3, tts, comprimir, qr, leerqr, recordatorio, recordatorios, hecho, cancelar
     dueno/          reiniciar
   nucleo/           el motor: conexión, permisos, recarga (no hace falta tocarlo)
@@ -47,12 +47,19 @@ La persona se señala con @, respondiendo a su mensaje o con su número completo
 | `!bandera` / `!idioma` | se responde al mensaje; 10 segundos si es fácil y 15 si es difícil |
 | `!trivia` | se escribe A, B, C o D; un intento por persona |
 | `!palabra` | palabra de 5 letras en 6 intentos, entre todos. `!rendirse` la termina |
+| `!pixel` | imagen pixelada que se aclara cada 10 segundos; se responde a la imagen |
+| `!zoom` | imagen muy de cerca que se aleja cada 12 segundos; se responde a la imagen |
+| `!mapamundi` | ¿qué pin marca el lugar? Se escribe la letra; un intento por persona |
+| `!intruso` | cuál de las cuatro no pertenece. Se escribe la letra; un intento por persona |
+| `!estimacion` | se escribe un número ("1.500", "3 millones"); a los 30 segundos gana el más cercano |
+| `!conexiones` | qué tienen en común las cuatro palabras; a los 20 segundos sale una pista |
+| `!jeroglifico` | refranes, películas y más con emojis; a los 20 segundos sale una pista |
 
-`!bandera facil` o `!bandera dificil` elige el nivel; también sirve con `!idioma` y `!trivia`.
+`!bandera facil` o `!bandera dificil` elige el nivel; también sirve con `!idioma`, `!trivia`, `!pixel`, `!zoom`, `!mapamundi` e `!intruso`.
 
 **No se repiten:** cada grupo tiene su propia baraja por juego, y nada vuelve a salir hasta que se acabe toda. Se guarda en `datos/juegos.json`.
 
-**Agregar contenido:** edita los archivos de `contenido/` y ejecuta `npm run revisar`. En `trivia.json`, cada línea es una pregunta con su respuesta correcta y tres incorrectas. La lista de palabras válidas viene de [an-array-of-spanish-words](https://www.npmjs.com/package/an-array-of-spanish-words) (licencia MIT, Zeke Sikelianos). Las secretas son las más usadas en español, según wordfreq. Las frases largas de los idiomas son de la Declaración Universal de los Derechos Humanos.
+**Agregar contenido:** edita los archivos de `contenido/` y ejecuta `npm run revisar`. En `trivia.json`, cada línea es una pregunta con su respuesta correcta y tres incorrectas. En `conexiones.json`, `claves` son las palabras que cuentan como acierto, y hacen falta al menos 5 `palabras`. En `categorias.json` (para `!intruso`), las categorías de la misma `familia` se mezclan en el nivel difícil. La lista de palabras válidas viene de [an-array-of-spanish-words](https://www.npmjs.com/package/an-array-of-spanish-words) (licencia MIT, Zeke Sikelianos). Las secretas son las más usadas en español, según wordfreq. Las licencias de los dibujos, el mapa y las ciudades están en `contenido/licencias.txt`. Las frases largas de los idiomas son de la Declaración Universal de los Derechos Humanos.
 
 ## Stickers
 

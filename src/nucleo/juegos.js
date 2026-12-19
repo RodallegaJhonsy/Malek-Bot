@@ -48,6 +48,10 @@ export function nivelPedido(texto, facilesDe100 = 50) {
 }
 export const SEGUNDOS = { facil: 10, dificil: 15 }
 
+// Para las preguntas de opciones: "b", "B)" o "b." -> "B"
+export const LETRAS = ['A', 'B', 'C', 'D']
+export const letraDe = t => /^\s*([a-d])\s*[).]?\s*$/i.exec(t)?.[1].toUpperCase()
+
 // ── Partidas ──
 const partidas = new Map()
 
@@ -66,6 +70,7 @@ export function abrirPartida(chat, tipo, { segundos, alResponder, alVencer, suel
   const id = `${chat}|${tipo}`
   if (partidas.has(id)) throw new Problema('juegos.yaHayUno')
   let reloj
+  const pendientes = []
   const partida = {
     viva: true,
     mensajes: new Set(),
@@ -80,9 +85,16 @@ export function abrirPartida(chat, tipo, { segundos, alResponder, alVencer, suel
         Promise.resolve(alVencer()).catch(e => consola.error('Error al terminar un juego', e))
       }, segundos * 1000)
     },
+    // Hace algo dentro de unos segundos, solo si la partida sigue
+    despues(espera, accion) {
+      pendientes.push(setTimeout(() => {
+        if (partida.viva) Promise.resolve().then(accion).catch(e => consola.error('Error con la pista de un juego', e))
+      }, espera * 1000))
+    },
     terminar() {
       partida.viva = false
       clearTimeout(reloj)
+      pendientes.forEach(clearTimeout)
       partidas.delete(id)
     },
     // Las respuestas se atienden en orden de llegada: gana quien respondió primero
@@ -110,10 +122,16 @@ export async function atenderJuegos(r) {
 // Ronda de una sola pregunta contra el reloj. Solo puede haber una a la vez en cada chat.
 //   preguntar(): envía los mensajes y los devuelve en una lista
 //   acierta(texto): true si es la respuesta
-export async function rondaRapida(ctx, { segundos, preguntar, acierta, unIntento = false, sueltas, respuesta, dato = '' }) {
+//   etapas: pistas que salen a mitad de la ronda, [{ segundos, enviar() }]
+//   imagenFinal(): dibuja la imagen que acompaña el resultado
+export async function rondaRapida(ctx, { segundos, preguntar, acierta, unIntento = false, sueltas, respuesta, dato = '', etapas = [], imagenFinal }) {
   const { sock, chat, frase } = ctx
   const yaJugaron = new Set()
   let inicio
+  const resultado = async texto => {
+    const image = await imagenFinal?.().catch(e => consola.error('No se pudo dibujar el resultado', e))
+    return image ? { image, mimetype: 'image/png', caption: texto } : { text: texto }
+  }
   const partida = abrirPartida(chat, 'rapido', {
     segundos: segundos + 1, // un segundo de gracia por la demora de WhatsApp
     sueltas,
@@ -125,14 +143,18 @@ export async function rondaRapida(ctx, { segundos, preguntar, acierta, unIntento
       const tiempo = ((Date.now() - inicio) / 1000).toFixed(1)
       consola.resultado('exito', 'juegos', `${r.usuario} acertó en ${tiempo} s`)
       await r.reaccionar('exito')
-      await r.responder(frase('juegos.gano', { usuario: r.usuario, respuesta, tiempo }, dato))
+      await r.responder(await resultado(frase('juegos.gano', { usuario: r.usuario, respuesta, tiempo }, dato)))
     },
-    alVencer: () => sock.sendMessage(chat, { text: frase('juegos.tiempo', { respuesta }, dato) })
+    alVencer: async () => sock.sendMessage(chat, await resultado(frase('juegos.tiempo', { respuesta }, dato)))
   })
   try {
     for (const m of await preguntar()) partida.escuchar(m)
     inicio = Date.now()
-    if (partida.viva) partida.renovar()
+    if (!partida.viva) return
+    partida.renovar()
+    for (const etapa of etapas) {
+      partida.despues(etapa.segundos, async () => partida.escuchar(await etapa.enviar()))
+    }
   } catch (e) {
     partida.terminar()
     throw e

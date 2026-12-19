@@ -1,8 +1,5 @@
-import { exigirLibre, leerContenido, mezclar, nivelPedido, rondaRapida, SEGUNDOS, sinRepetir } from '../../nucleo/juegos.js'
+import { exigirLibre, leerContenido, LETRAS, letraDe, mezclar, nivelPedido, rondaRapida, SEGUNDOS, sinRepetir } from '../../nucleo/juegos.js'
 import { normalizar } from '../../utilidades/textos.js'
-
-const LETRAS = ['A', 'B', 'C', 'D']
-const letraDe = t => /^\s*([a-d])\s*[).]?\s*$/i.exec(t)?.[1].toUpperCase()
 
 export default {
   nombre: 'trivia',

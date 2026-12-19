@@ -15,7 +15,8 @@
     "error": "❌",
     "sinPermiso": "🚫",
     "espera": "🐢",
-    "noExiste": "❓"
+    "noExiste": "❓",
+    "anotado": "📝"
   },
 
   "tarjetas": {
@@ -419,6 +420,100 @@
       "titulo": "Se acabó el tiempo",
       "texto": ["Era: *{respuesta}*"]
     },
+    "pixel": {
+      "tipo": "juego",
+      "titulo": "Imagen misteriosa",
+      "texto": [
+        "",
+        "> 🔎 Se aclara cada *{cada} segundos*  ·  {nivel}",
+        "> 💬 _Responde a la imagen con lo que es. Puedes intentar varias veces_"
+      ]
+    },
+    "pixelPista": "🔎 *Pista {pista} de {pistas}*\n> Responde a esta imagen",
+    "zoom": {
+      "tipo": "juego",
+      "titulo": "¿Qué estoy viendo?",
+      "texto": [
+        "",
+        "> 🔭 Se aleja cada *{cada} segundos*  ·  {nivel}",
+        "> 💬 _Responde a la imagen con lo que es. Puedes intentar varias veces_"
+      ]
+    },
+    "zoomPista": "🔭 *Pista {pista} de {pistas}*\n> Responde a esta imagen",
+    "mapamundi": {
+      "tipo": "juego",
+      "titulo": "Ubicación exacta",
+      "texto": [
+        "Busca en el mapa:",
+        "*📍 {lugar}*",
+        "",
+        "> ⏱️ *{segundos} segundos*  ·  {nivel}",
+        "> 💬 _Escribe la letra. Solo un intento por persona_"
+      ]
+    },
+    "intruso": {
+      "tipo": "juego",
+      "titulo": "Encuentra al diferente",
+      "texto": [
+        "Tres tienen algo en común. *¿Cuál sobra?*",
+        "",
+        "> ⏱️ *{segundos} segundos*  ·  {nivel}",
+        "> 💬 _Escribe la letra. Solo un intento por persona_"
+      ]
+    },
+    "intrusoPorque": "💡 Los otros tres {que}",
+    "estimacion": {
+      "tipo": "juego",
+      "titulo": "¿Cuánto crees?",
+      "texto": [
+        "*{pregunta}*",
+        "",
+        "> ⏱️ *{segundos} segundos*  ·  🎯 gana quien más se acerque",
+        "> 💬 _Escribe solo el número. Un intento por persona_"
+      ]
+    },
+    "estimacionGano": {
+      "tipo": "gano",
+      "titulo": "¡{usuario} fue quien más se acercó!",
+      "texto": [
+        "La respuesta: *{respuesta}*",
+        "",
+        "{puestos}"
+      ]
+    },
+    "estimacionExacta": {
+      "tipo": "gano",
+      "titulo": "¡{usuario} le dio exacto!",
+      "texto": [
+        "La respuesta: *{respuesta}*",
+        "",
+        "{puestos}"
+      ]
+    },
+    "conexiones": {
+      "tipo": "juego",
+      "titulo": "Conexiones",
+      "texto": [
+        "*¿Qué tienen en común estas palabras?*",
+        "",
+        "> ⏱️ *{segundos} segundos*  ·  💡 pista a mitad de camino",
+        "> 💬 _Responde a la imagen. Puedes intentar varias veces_"
+      ]
+    },
+    "conexionesPista": "💡 *Pista:* también cabe aquí *{palabra}*\n> Quedan *{segundos} segundos*. Responde a este mensaje",
+    "jeroglifico": {
+      "tipo": "juego",
+      "titulo": "Descifra el mensaje",
+      "texto": [
+        "{tema}",
+        "",
+        "{emojis}",
+        "",
+        "> ⏱️ *{segundos} segundos*  ·  💡 pista a mitad de camino",
+        "> 💬 _Responde a este mensaje. Puedes intentar varias veces_"
+      ]
+    },
+    "jeroglificoPista": "💡 *Pista*\n\n{emojis}\n```{pista}```\n\n> Quedan *{segundos} segundos*. Responde a este mensaje",
     "yaHayUno": "Ya hay una pregunta en juego. ¡Respondan esa primero! ⏱️",
     "palabra": "*🔠 Palabra secreta*\n\n🟩 en su lugar\n🟨 está, pero en otro lugar\n⬛ no está\n\n> Responde a esta imagen con una palabra de *5 letras*\n> Intentos: *{quedan}*",
     "palabraSigue": "*{usuario}* lo intentó\n\n> Intentos que quedan: *{quedan}*\n> Respondan a esta imagen",

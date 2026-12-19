@@ -2,3 +2,4 @@
 * text=auto eol=lf
 *.ttf binary
 *.webp binary
+*.zip binary
