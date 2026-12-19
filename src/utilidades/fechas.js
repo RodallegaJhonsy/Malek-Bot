@@ -49,3 +49,15 @@ export function repeticion(inicio, cada, unidad, vez) {
 // "cada 2 días", "cada semana", "una sola vez"
 const nombres = { minutos: ['minuto', 'minutos'], horas: ['hora', 'horas'], dias: ['día', 'días'], semanas: ['semana', 'semanas'], meses: ['mes', 'meses'] }
 export const escribirCada = r => (r.cada ? `cada ${r.cada === 1 ? nombres[r.unidad][0] : `${r.cada} ${nombres[r.unidad][1]}`}` : 'una sola vez')
+
+// "10m", "2 horas", "1d" -> milisegundos. undefined si no hay ninguna duración
+const UNIDADES = { m: MINUTO, h: HORA, d: DIA }
+export function leerDuracion(texto) {
+  const r = /(?<![\w@])(\d{1,4})\s*(m|min|mins|minutos?|h|hrs?|horas?|d|d[ií]as?)(?![\p{L}\d])/iu.exec(texto)
+  return r ? Number(r[1]) * UNIDADES[r[2][0].toLowerCase()] : undefined
+}
+export function escribirDuracion(ms) {
+  const [n, uno, varios] = ms >= DIA ? [ms / DIA, 'día', 'días'] : ms >= HORA ? [ms / HORA, 'hora', 'horas'] : [ms / MINUTO, 'minuto', 'minutos']
+  const entero = Math.max(1, Math.round(n))
+  return `${entero} ${entero === 1 ? uno : varios}`
+}

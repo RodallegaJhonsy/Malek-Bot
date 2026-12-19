@@ -14,7 +14,8 @@ const tipos = {
   pollCreationMessage: '📊 Encuesta',
   pollCreationMessageV2: '📊 Encuesta',
   pollCreationMessageV3: '📊 Encuesta',
-  eventMessage: '📅 Evento'
+  eventMessage: '📅 Evento',
+  groupInviteMessage: '🔗 Invitación a un grupo'
 }
 
 export function leerTexto(mensaje) {
@@ -43,6 +44,8 @@ export function describir(mensaje) {
   const texto = leerTexto(mensaje)
   return etiqueta && texto ? `${etiqueta}: ${texto}` : etiqueta || texto
 }
+
+export const esInvitacion = mensaje => getContentType(normalizeMessageContent(mensaje)) === 'groupInviteMessage'
 
 // El mensaje al que están respondiendo, si hay uno
 export function describirCitado(mensaje) {

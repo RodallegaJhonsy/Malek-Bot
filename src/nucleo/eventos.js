@@ -2,6 +2,7 @@ import { jidDecode } from 'baileys'
 import { ajustes } from '../utilidades/ajustes.js'
 import * as consola from '../utilidades/consola.js'
 import { grupos } from './grupos.js'
+import { atenderMovimiento } from './moderacion.js'
 
 const acciones = {
   add: '➕ Entró',
@@ -16,7 +17,7 @@ function quien(p) {
   return p.notify || p.name || (numero ? `·${numero.slice(-4)}` : 'alguien')
 }
 
-// Muestra en la terminal lo que pasa en los grupos
+// Muestra en la terminal lo que pasa en los grupos, saluda a quien entra y saca a los vetados
 export function avisarEventos(sock) {
   const mostrar = async (id, texto) => {
     if (ajustes.mostrarEnTerminal === 'comandos') return
@@ -24,8 +25,10 @@ export function avisarEventos(sock) {
   }
   const seguro = p => void p.catch(e => consola.error('Error con un aviso de grupo', e))
 
-  sock.ev.on('group-participants.update', ({ id, participants, action }) => {
+  sock.ev.on('group-participants.update', (movimiento) => {
+    const { id, participants, action } = movimiento
     if (acciones[action]) seguro(mostrar(id, `${acciones[action]}: ${participants.map(quien).join(', ')}`))
+    seguro(atenderMovimiento(sock, movimiento))
   })
   sock.ev.on('groups.update', lista => {
     for (const g of lista) if (g.id && g.subject) seguro(mostrar(g.id, `✏️ Nuevo nombre: ${g.subject}`))

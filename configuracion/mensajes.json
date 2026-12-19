@@ -1187,6 +1187,189 @@
     "sinPartida": "No hay una partida tuya o del grupo en juego 🎮"
   },
 
+  "moderacion": {
+    "encendido": "🟢 Encendido",
+    "apagado": "⚪ Apagado",
+    "nadie": "Nadie 🎉",
+    "aviso": {
+      "tipo": "aviso",
+      "titulo": "Advertencia",
+      "texto": [
+        "⚠️ {persona}",
+        "📌 Motivo: {motivo}",
+        "🔢 Lleva *{van}* de {maximo}. Con {maximo} sale del grupo"
+      ]
+    },
+    "avisoFinal": {
+      "tipo": "error",
+      "titulo": "Última advertencia",
+      "texto": [
+        "🦶 {persona} llegó a {maximo} y salió del grupo",
+        "📌 Motivo: {motivo}"
+      ]
+    },
+    "avisoNoSalio": {
+      "tipo": "error",
+      "titulo": "Última advertencia",
+      "texto": [
+        "⚠️ {persona} ya tiene {van}, pero no pude sacarlo",
+        "Revisa que yo siga siendo admin"
+      ]
+    },
+    "sinMotivo": "no lo dijeron",
+    "motivoEnlace": "enviar enlaces",
+    "avisosLista": {
+      "tipo": "info",
+      "titulo": "Advertencias",
+      "texto": [
+        "{lista}"
+      ]
+    },
+    "avisosQuitados": {
+      "tipo": "exito",
+      "titulo": "Borrón y cuenta nueva",
+      "texto": [
+        "{persona} ya no tiene advertencias 🧽"
+      ]
+    },
+    "sinAvisos": "Esa persona no tiene advertencias.",
+    "silenciado": {
+      "tipo": "permiso",
+      "titulo": "En silencio",
+      "texto": [
+        "🔇 {personas}",
+        "⏳ Por *{tiempo}*: borraré lo que escriba",
+        "_{prefijo}unmute para devolverle la palabra_"
+      ]
+    },
+    "malTiempo": "El tiempo va de 1 minuto a 30 días. Ejemplos: *10m*, *2h*, *1d*.",
+    "noSilenciado": "Esa persona no está en silencio.",
+    "conVoz": {
+      "tipo": "exito",
+      "titulo": "Ya puede hablar",
+      "texto": [
+        "🔊 {personas}"
+      ]
+    },
+    "vetado": {
+      "tipo": "error",
+      "titulo": "Vetado del grupo",
+      "texto": [
+        "⛔ {personas}",
+        "Si vuelve a entrar, lo saco"
+      ]
+    },
+    "vetadoNumero": {
+      "tipo": "error",
+      "titulo": "Número vetado",
+      "texto": [
+        "⛔ El que termina en *{numero}* no podrá entrar"
+      ]
+    },
+    "yaVetado": "Ese número ya está vetado.",
+    "vetadoNoSalio": "Quedó vetado, pero WhatsApp no me dejó sacarlo. Sácalo a mano.",
+    "vetadoVolvio": {
+      "tipo": "permiso",
+      "titulo": "Entrada prohibida",
+      "texto": [
+        "⛔ {personas} está en la lista de vetados",
+        "_Un admin puede perdonar con {prefijo}unban_"
+      ]
+    },
+    "vetadoSigue": {
+      "tipo": "error",
+      "titulo": "Hay alguien vetado",
+      "texto": [
+        "⛔ {personas} volvió a entrar y no pude sacarlo",
+        "Revisa que yo siga siendo admin"
+      ]
+    },
+    "vetadosLista": {
+      "tipo": "info",
+      "titulo": "Vetados",
+      "texto": [
+        "{lista}",
+        "",
+        "_Para perdonar: {prefijo}unban 1_"
+      ]
+    },
+    "sinVetados": "No hay nadie vetado en este grupo.",
+    "noVetado": "No encontré a esa persona en la lista. Mírala con *{prefijo}unban*.",
+    "perdonado": {
+      "tipo": "exito",
+      "titulo": "Perdonado",
+      "texto": [
+        "🕊️ {nombre} ya puede volver al grupo"
+      ]
+    },
+    "antilink": {
+      "tipo": "info",
+      "titulo": "Antilink",
+      "texto": [
+        "{estado}",
+        "",
+        "▸ *{prefijo}antilink on*: borra todos los enlaces",
+        "▸ *{prefijo}antilink grupos*: solo invitaciones a grupos y canales",
+        "▸ *{prefijo}antilink off*: lo apaga",
+        "",
+        "_Cada enlace borrado es una advertencia. Los admins sí pueden_"
+      ]
+    },
+    "antilinkTodos": "🟢 Encendido: ningún enlace",
+    "antilinkGrupos": "🟢 Encendido: solo invitaciones",
+    "antilinkUso": "Escribe *on*, *grupos* u *off*.",
+    "antispam": {
+      "tipo": "info",
+      "titulo": "Antispam",
+      "texto": [
+        "{estado}",
+        "",
+        "▸ Quien mande muchos mensajes seguidos, o el mismo varias veces, queda 5 minutos en silencio",
+        "▸ *{prefijo}antispam on* / *off*",
+        "",
+        "_No aplica para los admins_"
+      ]
+    },
+    "antispamUso": "Escribe *on* u *off*.",
+    "spam": {
+      "tipo": "permiso",
+      "titulo": "Más despacio",
+      "texto": [
+        "🚨 {persona} llenó el chat",
+        "🔇 Queda en silencio *{tiempo}*"
+      ]
+    },
+    "welcome": {
+      "tipo": "exito",
+      "titulo": "Bienvenida",
+      "texto": [
+        "{texto}"
+      ]
+    },
+    "welcomeTexto": "👋 {persona}\nLlegaste a *{grupo}* 🎉\nYa somos *{total}*",
+    "goodbye": {
+      "tipo": "aviso",
+      "titulo": "Hasta pronto",
+      "texto": [
+        "{texto}"
+      ]
+    },
+    "goodbyeTexto": "👋 {persona} salió del grupo\nQuedamos *{total}*",
+    "saludoEstado": {
+      "tipo": "info",
+      "titulo": "{tipo}",
+      "texto": [
+        "{estado}",
+        "",
+        "▸ *{prefijo}{tipo} on* / *off*",
+        "▸ *{prefijo}{tipo}* y un texto: usa tu propio mensaje",
+        "▸ *{prefijo}{tipo} normal*: vuelve al mensaje de siempre",
+        "",
+        "En tu texto puedes usar: {etiquetas}"
+      ]
+    },
+    "textoLargo": "El mensaje puede tener máximo 1000 letras."
+  },
   "grupo": {
     "info": {
       "tipo": "info",
@@ -1253,6 +1436,18 @@
     "yaEsAdmin": "Esa persona ya es admin.",
     "noEsAdmin": "Esa persona no es admin.",
     "esCreador": "Es quien creó el grupo, no se le puede quitar.",
+    "queDescripcion": "Escribe la descripción nueva o responde a un mensaje que la tenga.",
+    "descripcionLarga": "La descripción puede tener máximo {maximo} letras.",
+    "descripcion": {
+      "tipo": "exito",
+      "titulo": "Descripción nueva",
+      "texto": "{descripcion}"
+    },
+    "sinDescripcion": {
+      "tipo": "exito",
+      "titulo": "Descripción borrada",
+      "texto": "El grupo quedó sin descripción 🧽"
+    },
     "queBorro": "Responde al mensaje que quieres borrar.",
     "necesitoAdmin": "Para borrar mensajes de otros necesito ser admin.",
     "noSePudo": "WhatsApp no me dejó hacerlo."

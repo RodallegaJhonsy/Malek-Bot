@@ -2,7 +2,7 @@ import { isJidBroadcast, isJidGroup, isJidNewsletter, jidNormalizedUser } from '
 import { ajustes, privado } from '../utilidades/ajustes.js'
 import * as consola from '../utilidades/consola.js'
 import { categorias, frase as fraseBase, tarjeta } from '../utilidades/frases.js'
-import { describir, describirCitado, identidades, leerTexto, numeroDe } from '../utilidades/lectura.js'
+import { describir, describirCitado, esInvitacion, identidades, leerTexto, numeroDe } from '../utilidades/lectura.js'
 import { contextoDe } from '../utilidades/personas.js'
 import { Problema } from '../utilidades/problema.js'
 import { distancia } from '../utilidades/textos.js'
@@ -10,6 +10,7 @@ import { atenderHecho } from './agenda.js'
 import { comandos } from './comandos.js'
 import { grupos } from './grupos.js'
 import { atenderJuegos } from './juegos.js'
+import { moderar } from './moderacion.js'
 
 class Fallo extends Error {} // error esperado: su texto se le muestra a la persona
 class Demora extends Error {}
@@ -97,6 +98,9 @@ export function crearManejador(sock, { reiniciar } = {}) {
       })
     }
     if (ajustes.soloEnGrupos && !esGrupo && !esDueno) return
+
+    // ── Silenciados, enlaces y spam ──
+    if (esGrupo && !esAdmin && !esDueno && (await moderar({ sock, msg, chat, usuario, ids: identidades(key), invitacion: esInvitacion(msg.message) }))) return
 
     // ── Herramientas para responder ──
     const comando = pareceComando ? comandos.buscar(nombre) : undefined

@@ -6,7 +6,7 @@ const probar = async (nombre, accion) => {
   try { return await accion() } catch (e) { errores.push(`${nombre}: ${e.message}`) }
 }
 
-for (const m of ['nucleo/conexion', 'nucleo/manejador', 'nucleo/recarga', 'nucleo/comandos', 'nucleo/agenda', 'nucleo/juegos', 'nucleo/retos', 'nucleo/duelo', 'nucleo/logos', 'utilidades/bitacora', 'utilidades/dibujo']) {
+for (const m of ['nucleo/conexion', 'nucleo/manejador', 'nucleo/recarga', 'nucleo/comandos', 'nucleo/agenda', 'nucleo/moderacion', 'nucleo/juegos', 'nucleo/retos', 'nucleo/duelo', 'nucleo/logos', 'utilidades/bitacora', 'utilidades/dibujo']) {
   await probar(`src/${m}.js`, () => import(`../src/${m}.js`))
 }
 const { cargarAjustes } = (await probar('ajustes', () => import('../src/utilidades/ajustes.js'))) ?? {}

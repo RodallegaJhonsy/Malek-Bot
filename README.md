@@ -14,7 +14,7 @@ plantillas/
 src/
   comandos/         cada carpeta es una categoría del menú
     general/        menu, ping
-    admin/          info, kick, open, close, link, resetlink, promote, demote, delete, tagall
+    admin/          info, kick, open, close, link, resetlink, promote, demote, delete, tagall, warn, mute, unmute, ban, unban, antilink, antispam, welcome, goodbye, setdesc
     juegos/         dado, moneda, bandera, trivia, idioma, palabra, rendirse, pixel, zoom, mapamundi, intruso, estimacion, conexiones, jeroglifico, ahorcado, anagrama, definicion, rapidez, sopa, asociacion, tictactoe, mayor, dados21, caminominado, candado, detecta, tormenta, intruso2, desaparecido, donde, marca, app, penales, stop, damas
     tools/          sticker, toimg, ttp, tomp3, tts, comprimir, qr, leerqr, recordatorio, recordatorios, hecho, cancelar
     dueno/          reiniciar
@@ -37,7 +37,20 @@ npm start           # Ctrl+C para apagar
 
 Solo los usan los admins del grupo, incluido el dueño del bot: si no es admin de ese grupo, no puede. Casi todos necesitan que el bot también sea admin.
 
-La persona se señala con @, respondiendo a su mensaje o con su número completo. `!kick` no saca a admins, al bot ni a su dueño.
+La persona se señala con @, respondiendo a su mensaje o con su número completo. `!kick`, `!warn`, `!mute` y `!ban` no se aplican a admins, al bot ni a su dueño.
+
+| Comando | Qué hace |
+|---|---|
+| `!warn @persona motivo` | advertencia; con 3 sale del grupo. `!warn @persona quitar` las borra y `!warn lista` las muestra |
+| `!mute @persona 2h` | el bot borra lo que escriba durante ese tiempo (`10m`, `2h`, `1d`; sin tiempo, 1 hora). `!unmute` lo termina |
+| `!ban @persona` | la saca y, si vuelve a entrar, la saca otra vez. También acepta un número que no está en el grupo |
+| `!unban` | muestra los vetados; `!unban 1` perdona al primero |
+| `!antilink on` / `grupos` / `off` | borra todos los enlaces, o solo las invitaciones, y pone una advertencia |
+| `!antispam on` / `off` | 8 mensajes en 8 segundos, o 5 iguales en 30: 5 minutos en silencio |
+| `!welcome` / `!goodbye` | `on`, `off`, `normal` o un texto propio con `{persona}`, `{grupo}` y `{total}` |
+| `!setdesc texto` | cambia la descripción; `quitar` la borra |
+
+Cada grupo tiene sus propias reglas, en `datos/moderacion.json`. Los límites del antispam y las 3 advertencias están al comienzo de `src/nucleo/moderacion.js`.
 
 ## Juegos
 
