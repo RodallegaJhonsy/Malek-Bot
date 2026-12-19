@@ -77,6 +77,19 @@ desvincular() {
   if [ "$r" = s ]; then rm -rf "$CARPETA/sesion"; echo "Sesión borrada."; fi
 }
 
+# Guarda la clave de Gemini en .env, que nunca se sube a GitHub. No se ve al escribirla.
+ia() {
+  local clave
+  [ -f .env ] || { echo "Primero vincula el bot: bash bot.sh vincular"; exit 1; }
+  read -rsp "Pega tu clave de Gemini y presiona Enter (no se verá): " clave; echo
+  clave=$(printf '%s' "$clave" | tr -d '[:space:]')
+  if ! [[ "$clave" =~ ^[A-Za-z0-9._-]{20,}$ ]]; then echo "Eso no parece una clave. No cambié nada."; exit 1; fi
+  (umask 077; { grep -v '^GEMINI_API_KEY=' .env; printf 'GEMINI_API_KEY=%s\n' "$clave"; } >.env.nuevo)
+  mv .env.nuevo .env
+  echo "Clave guardada."
+  if encendido; then parar && iniciar; fi
+}
+
 autoarranque() {
   mkdir -p ~/.termux/boot
   printf '#!%s\nexec "%s" "%s/bot.sh" iniciar\n' "$BASH" "$BASH" "$CARPETA" >~/.termux/boot/malek-bot
@@ -99,6 +112,7 @@ ayuda() {
   echo
   echo " ${v}instalar${n}      primera instalación"
   echo " ${v}vincular${n}      conectar WhatsApp"
+  echo " ${v}ia${n}            poner la clave de Gemini"
   echo " ${v}desvincular${n}   borrar la sesión"
   echo " ${v}autoarranque${n}  encender con el teléfono"
   echo
@@ -136,6 +150,7 @@ case "$1" in
   estado) if encendido; then echo "🟢 Encendido"; else echo "🔴 Apagado"; fi; tail -n 5 "$LOG" 2>/dev/null ;;
   ver|logs) touch "$LOG"; echo "Ctrl+C para salir; el bot sigue encendido."; tail -n 40 -F "$LOG" ;;
   actualizar) actualizar ;;
+  ia) ia ;;
   autoarranque) autoarranque ;;
   _bucle) bucle ;;
   *) ayuda ;;

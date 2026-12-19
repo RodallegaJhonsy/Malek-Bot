@@ -14,7 +14,7 @@ src/
   comandos/         cada carpeta es una categoría del menú
     general/        menu, ping
     admin/          info, kick, open, close, link, resetlink, promote, demote, delete, tagall
-    tools/          sticker, toimg, ttp, tomp3, tts, comprimir, qr, leerqr
+    tools/          sticker, toimg, ttp, tomp3, tts, comprimir, qr, leerqr, recordatorio, recordatorios, cancelar
     dueno/          reiniciar
   nucleo/           el motor: conexión, permisos, recarga (no hace falta tocarlo)
   utilidades/       terminal, textos y lectura de mensajes
@@ -42,6 +42,20 @@ La persona se señala con @, respondiendo a su mensaje o con su número completo
 `!sticker` junto a una foto o un video, o respondiendo a uno. `!sticker recortar` llena todo el cuadro. De los videos usa los primeros 6 segundos.
 
 El nombre que sale al tocar el sticker está en `mensajes.json`: `sticker.paquete` y `sticker.autor`.
+
+## Recordatorios
+
+Se escriben como se le dirían a un amigo, y Gemini entiende la fecha:
+
+- `!recordatorio el 25 tengo parcial, recuérdame cada 24 horas`
+- `!recordatorio cada lunes a las 7 pm sacar la basura`
+- `!recordatorio 20m apagar el arroz` (esta forma corta no usa la IA)
+
+`!recordatorios` muestra los tuyos y `!cancelar 3` borra uno. Se guardan en `datos/`, así que sobreviven a los reinicios.
+
+**Clave de Gemini.** Se saca en https://aistudio.google.com/apikey. En Termux: `bash bot.sh ia`. En el PC: `GEMINI_API_KEY=` en `.env`. Nunca la pongas en otro archivo ni en un chat.
+
+El texto de cada recordatorio se envía a Google. `consultasIaPorDia` limita cuántas consultas hace todo el bot al día y `modeloIA` elige el modelo.
 
 ## Otras herramientas
 
@@ -111,6 +125,8 @@ Los comandos y textos entran sin apagar el bot. Si cambió el motor, el bot lo p
 
 | Clave | Valores |
 |---|---|
+| `otrosPrefijos` | otras formas de pedir comandos. Solo responden si el comando existe |
+| `zonaHoraria` | para los recordatorios y la terminal |
 | `soloEnGrupos` | `true`: en privado solo le responde al dueño |
 | `reaccionar` | `false` apaga todas las reacciones |
 | `segundosEntreComandos` | pausa por persona |
@@ -140,6 +156,6 @@ bash bot.sh ver
 
 ## Importante
 
-- `.env` y `sesion/` nunca se suben a GitHub. Quien tenga `sesion/` puede entrar a ese WhatsApp.
+- `.env`, `sesion/` y `datos/` nunca se suben a GitHub. Quien tenga `sesion/` puede entrar a ese WhatsApp.
 - `logs/` guarda en el teléfono los mensajes que ves en la terminal (hasta unos 10 MB). Avísales a tus amigos. Con `"mostrarEnTerminal": "comandos"` solo se guardan los comandos.
 - Baileys no es oficial y WhatsApp puede bloquear números que lo usen. Usa un número secundario.

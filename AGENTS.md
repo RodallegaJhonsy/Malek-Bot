@@ -10,5 +10,6 @@ Bot de WhatsApp para grupos de amigos. Node.js (ESM) + Baileys 7. Corre en Termu
 - Para fotos, videos y audios usa `src/utilidades/multimedia.js` (buscar y descargar) y `conversiones.js`. Los errores esperados van con `throw new Problema('seccion.clave')`.
 - `src/nucleo/` es el motor; no lo cambies para agregar un comando.
 - No uses dependencias que compilen código nativo (sharp, better-sqlite3, canvas): fallan en Termux. Para multimedia usa el `ffmpeg` de Termux.
-- Nunca subas ni muestres `.env`, `sesion/` o `logs/`.
+- Para guardar datos usa `abrirAlmacen` (`src/utilidades/almacen.js`). Para la IA usa `preguntarIA` (`src/utilidades/ia.js`): pide siempre un esquema y revisa la respuesta antes de usarla.
+- Nunca subas ni muestres `.env`, `sesion/`, `datos/` o `logs/`.
 - Después de cada cambio ejecuta `npm run revisar`.

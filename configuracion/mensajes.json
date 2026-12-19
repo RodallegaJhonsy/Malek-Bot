@@ -262,6 +262,96 @@
     "cuidado": "⚠️ Revisa que conozcas la página antes de abrirla."
   },
 
+  "ia": {
+    "sinClave": "La IA todavía no está configurada. Avísale al dueño 👑",
+    "claveMala": "La clave de la IA no funciona. Avísale al dueño 👑",
+    "sinCupo": "La IA ya llegó a su límite por ahora. Prueba más tarde ⏳",
+    "noDisponible": "La IA no me respondió. Intenta otra vez en un momento 🤖"
+  },
+
+  "recordatorio": {
+    "listo": {
+      "tipo": "exito",
+      "titulo": "Anotado",
+      "texto": [
+        "📝 *{asunto}*",
+        "⏰ Te aviso: {proximo}",
+        "🔁 {cada}",
+        "🔕 Para cancelar: *{prefijo}cancelar {id}*"
+      ]
+    },
+    "listoConFecha": {
+      "tipo": "exito",
+      "titulo": "Anotado",
+      "texto": [
+        "📝 *{asunto}*",
+        "📅 {evento}",
+        "⏰ Primer aviso: {proximo}",
+        "🔁 {cada}",
+        "🔕 Para cancelar: *{prefijo}cancelar {id}*"
+      ]
+    },
+    "aviso": {
+      "tipo": "aviso",
+      "titulo": "Recordatorio",
+      "texto": [
+        "⏰ {persona}",
+        "📝 *{asunto}*"
+      ]
+    },
+    "avisoConFecha": {
+      "tipo": "aviso",
+      "titulo": "Recordatorio",
+      "texto": [
+        "⏰ {persona}",
+        "📝 *{asunto}*",
+        "📅 {falta}"
+      ]
+    },
+    "tarde": "🐢 Llego tarde: estuve apagado un rato.",
+    "falta": {
+      "tipo": "aviso",
+      "titulo": "Me falta un dato",
+      "texto": [
+        "{pregunta}",
+        "Escríbelo completo otra vez con *{prefijo}recordatorio*."
+      ]
+    },
+    "lista": {
+      "tipo": "info",
+      "titulo": "Tus recordatorios",
+      "texto": [
+        "{lista}",
+        "",
+        "🔕 Para cancelar: *{prefijo}cancelar número*"
+      ]
+    },
+    "enLista": "*{id}.* {asunto}\n⏰ {proximo}\n🔁 {cada}",
+    "ninguno": {
+      "tipo": "info",
+      "titulo": "Tus recordatorios",
+      "texto": [
+        "No tienes ninguno en este chat 📭"
+      ]
+    },
+    "cancelado": {
+      "tipo": "exito",
+      "titulo": "Cancelado",
+      "texto": [
+        "🔕 Ya no te recordaré: *{asunto}*"
+      ]
+    },
+    "sinTexto": "Dime qué y cuándo. Ejemplo: *{prefijo}recordatorio el 25 tengo parcial, recuérdame cada 24 horas*",
+    "muyLargo": "Máximo {maximo} letras por recordatorio.",
+    "muchos": "Ya tienes {maximo} recordatorios. Cancela alguno con *{prefijo}cancelar número*.",
+    "noEntendi": "No entendí bien qué recordarte y cuándo. ¿Me lo dices de otra forma?",
+    "yaPaso": "Esa fecha ya pasó 📅",
+    "muySeguido": "Lo más seguido que puedo avisar es cada 30 minutos.",
+    "muyLejos": "Solo puedo recordar cosas de los próximos 2 años.",
+    "noExiste": "No encontré ese número en este chat. Mira los tuyos con *{prefijo}recordatorios*.",
+    "ajeno": "Ese recordatorio es de otra persona 🙅"
+  },
+
   "grupo": {
     "info": {
       "tipo": "info",

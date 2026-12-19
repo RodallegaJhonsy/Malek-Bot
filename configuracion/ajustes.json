@@ -1,9 +1,13 @@
 {
   "nombreBot": "Malek Bot",
   "prefijo": "!",
+  "otrosPrefijos": [".", "#", "$"],
   "soloEnGrupos": true,
   "reaccionar": true,
   "segundosEntreComandos": 2,
   "segundosMaximosPorComando": 60,
-  "mostrarEnTerminal": "grupos"
+  "mostrarEnTerminal": "grupos",
+  "zonaHoraria": "America/Bogota",
+  "modeloIA": "gemini-3.1-flash-lite",
+  "consultasIaPorDia": 100
 }

@@ -76,11 +76,17 @@ export function crearManejador(sock, { reiniciar } = {}) {
     const esDueno = !!key.fromMe || (!!numero && privado.duenos.includes(numero))
     const usuario = consola.limpiar(msg.pushName || (key.fromMe ? 'Tú' : numero) || 'Alguien', 40)
     const texto = leerTexto(msg.message)
-    const [nombre = '', ...datos] = texto.startsWith(ajustes.prefijo)
-      ? texto.slice(ajustes.prefijo.length).trim().split(/\s+/)
+    const esPrincipal = texto.startsWith(ajustes.prefijo)
+    const prefijo = esPrincipal ? ajustes.prefijo : ajustes.otrosPrefijos.find(p => texto.startsWith(p)) ?? ''
+    const pedido = texto.slice(prefijo.length)
+    const [nombre = '', ...datos] = prefijo
+      ? pedido.trim().split(/\s+/)
       : []
     // Evita confundir "!!!" o "!?" con un comando
-    const pareceComando = /^[\p{L}\p{N}]/u.test(nombre)
+    // Con los otros prefijos solo cuenta si el comando existe: "$5000" o "#viernes" son mensajes normales
+    const pareceComando = esPrincipal
+      ? /^[\p{L}\p{N}]/u.test(nombre)
+      : !!prefijo && !/^\s/.test(pedido) && !!comandos.buscar(nombre)
 
     const esAdmin = esGrupo && (await grupos.esAdmin(sock, chat, identidades(key)).catch(() => false))
 
@@ -168,7 +174,7 @@ export function crearManejador(sock, { reiniciar } = {}) {
         sock, msg, chat, usuario, numero, datos, esGrupo, esDueno, comandos, categorias, ajustes, frase, tarjeta, responder, usoDe, reiniciar,
         idsDelBot, esBotAdmin,
         rango: esDueno ? 'dueno' : esAdmin ? 'admin' : 'todos',
-        texto: texto.slice(ajustes.prefijo.length).trim().slice(nombre.length).trim(),
+        texto: pedido.trim().slice(nombre.length).trim(),
         datosGrupo: () => (esGrupo ? grupos.datos(sock, chat) : undefined),
         fallar: motivo => { throw new Fallo(motivo) }
       }

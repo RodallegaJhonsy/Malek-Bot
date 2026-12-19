@@ -3,6 +3,7 @@ import pino from 'pino'
 import { ajustes, privado } from '../utilidades/ajustes.js'
 import * as consola from '../utilidades/consola.js'
 import { rutas } from '../utilidades/rutas.js'
+import { iniciarAgenda } from './agenda.js'
 import { avisarEventos } from './eventos.js'
 import { grupos } from './grupos.js'
 
@@ -107,7 +108,10 @@ export async function conectar({ vincular, crearManejador }) {
     }
   })
 
-  if (!vincular) avisarEventos(sock)
+  if (!vincular) {
+    avisarEventos(sock)
+    iniciarAgenda(sock, () => conectado && !saliendo)
+  }
   const manejar = crearManejador(sock, { reiniciar: () => salir(REINICIAR) })
   sock.ev.on('messages.upsert', ({ messages, type }) => {
     if (vincular || type !== 'notify') return // "append": mensajes viejos o enviados por el propio bot
