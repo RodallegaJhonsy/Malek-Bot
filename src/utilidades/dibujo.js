@@ -90,3 +90,24 @@ export async function recorte(dibujo, x = 0, y = 0, ancho = 100) {
 export const puntos = (van, total) => Array.from({ length: total }, (_, i) =>
   `<circle cx="${360 + (i - (total - 1) / 2) * 44}" cy="794" r="11" fill="${i < van ? COLOR.casi : COLOR.borde}"/>`).join('')
 export const revelar = async (nombre, dibujo) => pantalla(nombre, 800, await recorte(dibujo))
+const LADO = 640
+// Reduce la imagen a pocos cuadros: cada uno es el color promedio de su zona
+export function cuadros({ lado, datos }, cantos) {
+  const paso = lado / cantos
+  const t = LADO / cantos
+  const partes = []
+  for (let f = 0; f < cantos; f++) {
+    for (let c = 0; c < cantos; c++) {
+      const suma = [0, 0, 0]
+      let n = 0
+      for (let y = Math.floor(f * paso); y < Math.floor((f + 1) * paso); y++) {
+        for (let x = Math.floor(c * paso); x < Math.floor((c + 1) * paso); x++) {
+          for (let k = 0; k < 3; k++) suma[k] += datos[(y * lado + x) * 4 + k]
+          n++
+        }
+      }
+      partes.push(`<rect x="${(40 + c * t).toFixed(2)}" y="${(110 + f * t).toFixed(2)}" width="${(t + 0.6).toFixed(2)}" height="${(t + 0.6).toFixed(2)}" fill="rgb(${suma.map(s => Math.round(s / n)).join()})"/>`)
+    }
+  }
+  return `<g shape-rendering="crispEdges">${partes.join('')}</g>`
+}

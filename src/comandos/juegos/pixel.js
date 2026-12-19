@@ -1,32 +1,10 @@
 import { exigirLibre, leerContenido, nivelPedido, rondaRapida, sinRepetir } from '../../nucleo/juegos.js'
-import { leerDibujo, pantalla, pixelesDe, puntos, revelar } from '../../utilidades/dibujo.js'
+import { cuadros, leerDibujo, pantalla, pixelesDe, puntos, revelar } from '../../utilidades/dibujo.js'
 import { acierta } from '../../utilidades/textos.js'
 
 // Cuadros por lado en cada pista, y cada cuánto sale la siguiente
 const PISTAS = { facil: [10, 16, 26, 44], dificil: [7, 11, 17, 28] }
 const CADA = 10
-const LADO = 640
-
-// Reduce la imagen a pocos cuadros: cada uno es el color promedio de su zona
-function cuadros({ lado, datos }, cantos) {
-  const paso = lado / cantos
-  const t = LADO / cantos
-  const partes = []
-  for (let f = 0; f < cantos; f++) {
-    for (let c = 0; c < cantos; c++) {
-      const suma = [0, 0, 0]
-      let n = 0
-      for (let y = Math.floor(f * paso); y < Math.floor((f + 1) * paso); y++) {
-        for (let x = Math.floor(c * paso); x < Math.floor((c + 1) * paso); x++) {
-          for (let k = 0; k < 3; k++) suma[k] += datos[(y * lado + x) * 4 + k]
-          n++
-        }
-      }
-      partes.push(`<rect x="${(40 + c * t).toFixed(2)}" y="${(110 + f * t).toFixed(2)}" width="${(t + 0.6).toFixed(2)}" height="${(t + 0.6).toFixed(2)}" fill="rgb(${suma.map(s => Math.round(s / n)).join()})"/>`)
-    }
-  }
-  return `<g shape-rendering="crispEdges">${partes.join('')}</g>`
-}
 
 export default {
   nombre: 'pixel',

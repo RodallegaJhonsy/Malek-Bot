@@ -1008,47 +1008,6 @@
     "dondePista": "💡 *Pista:* queda en *{pais}*\n> Quedan *{segundos} segundos*",
     "dondeCredito": "📷 {credito}\n{pagina}",
     "sinFotos": "No pude bajar la foto. Intenta otra vez en un momento 📡",
-    "famosos": {
-      "tipo": "juego",
-      "titulo": "¿Quién es?",
-      "texto": [
-        "*1.* {pista}",
-        "",
-        "> 💡 _Sale otra pista cada *{cada} segundos*, hasta {pistas}_",
-        "> 💬 _Escribe la respuesta. Puedes intentar varias veces_"
-      ]
-    },
-    "canciones": {
-      "tipo": "juego",
-      "titulo": "¿Qué canción es?",
-      "texto": [
-        "*1.* {pista}",
-        "",
-        "> 💡 _Sale otra pista cada *{cada} segundos*, hasta {pistas}_",
-        "> 💬 _Escribe la respuesta. Puedes intentar varias veces_"
-      ]
-    },
-    "marcas": {
-      "tipo": "juego",
-      "titulo": "¿Qué marca es?",
-      "texto": [
-        "*1.* {pista}",
-        "",
-        "> 💡 _Sale otra pista cada *{cada} segundos*, hasta {pistas}_",
-        "> 💬 _Escribe la respuesta. Puedes intentar varias veces_"
-      ]
-    },
-    "apps": {
-      "tipo": "juego",
-      "titulo": "¿Qué aplicación es?",
-      "texto": [
-        "*1.* {pista}",
-        "",
-        "> 💡 _Sale otra pista cada *{cada} segundos*, hasta {pistas}_",
-        "> 💬 _Escribe la respuesta. Puedes intentar varias veces_"
-      ]
-    },
-    "otraPista": "💡 *Pista {numero} de {pistas}*\n{pista}",
     "penales": {
       "tipo": "juego",
       "titulo": "Duelo de penales",
@@ -1187,6 +1146,25 @@
         "Gana *{ganador}*"
       ]
     },
+    "marcas": {
+      "tipo": "juego",
+      "titulo": "¿Qué marca es?",
+      "texto": [
+        "",
+        "> 🔎 Se aclara cada *{cada} segundos*, {pistas} veces",
+        "> 💬 _Escribe la respuesta. Puedes intentar varias veces_"
+      ]
+    },
+    "apps": {
+      "tipo": "juego",
+      "titulo": "¿Qué aplicación es?",
+      "texto": [
+        "",
+        "> 🔎 Se aclara cada *{cada} segundos*, {pistas} veces",
+        "> 💬 _Escribe la respuesta. Puedes intentar varias veces_"
+      ]
+    },
+    "logoPista": "🔎 *Pista {pista} de {pistas}*",
     "yaHayUno": "Ya hay una pregunta en juego. ¡Respondan esa primero! ⏱️",
     "palabra": "*🔠 Palabra secreta*\n\n🟩 en su lugar\n🟨 está, pero en otro lugar\n⬛ no está\n\n> Responde a esta imagen con una palabra de *5 letras*\n> Intentos: *{quedan}*",
     "palabraSigue": "*{usuario}* lo intentó\n\n> Intentos que quedan: *{quedan}*\n> Respondan a esta imagen",

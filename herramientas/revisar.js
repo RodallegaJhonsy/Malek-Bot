@@ -6,7 +6,7 @@ const probar = async (nombre, accion) => {
   try { return await accion() } catch (e) { errores.push(`${nombre}: ${e.message}`) }
 }
 
-for (const m of ['nucleo/conexion', 'nucleo/manejador', 'nucleo/recarga', 'nucleo/comandos', 'nucleo/agenda', 'nucleo/juegos', 'nucleo/retos', 'nucleo/duelo', 'nucleo/pistas', 'utilidades/bitacora', 'utilidades/dibujo']) {
+for (const m of ['nucleo/conexion', 'nucleo/manejador', 'nucleo/recarga', 'nucleo/comandos', 'nucleo/agenda', 'nucleo/juegos', 'nucleo/retos', 'nucleo/duelo', 'nucleo/logos', 'utilidades/bitacora', 'utilidades/dibujo']) {
   await probar(`src/${m}.js`, () => import(`../src/${m}.js`))
 }
 const { cargarAjustes } = (await probar('ajustes', () => import('../src/utilidades/ajustes.js'))) ?? {}
@@ -21,7 +21,7 @@ if (!soloMotor && !errores.length) {
 }
 if (!soloMotor) {
   const { leerContenido } = await import('../src/nucleo/juegos.js')
-  for (const nombre of ['banderas', 'idiomas', 'palabras', 'lugares', 'estimaciones', 'jeroglificos', 'definiciones', 'rapidez', 'pistas', 'fotos', 'parecidos', 'emojis']) await probar(`contenido/${nombre}.json`, () => leerContenido(nombre))
+  for (const nombre of ['banderas', 'idiomas', 'palabras', 'lugares', 'estimaciones', 'jeroglificos', 'definiciones', 'rapidez', 'logos', 'fotos', 'parecidos', 'emojis']) await probar(`contenido/${nombre}.json`, () => leerContenido(nombre))
   for (const p of (await probar('contenido/trivia.json', () => leerContenido('trivia'))) ?? []) {
     const bien = p.pregunta && p.tema && ['facil', 'dificil'].includes(p.nivel) && new Set([p.correcta, ...(p.incorrectas ?? [])]).size === 4
     if (!bien) errores.push(`contenido/trivia.json: revisa la pregunta "${p.pregunta}"`)
