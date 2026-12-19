@@ -1,5 +1,4 @@
-import { jidNormalizedUser } from 'baileys'
-import { agenda } from '../../nucleo/agenda.js'
+import { agenda, faltan } from '../../nucleo/agenda.js'
 import { escribirCada, escribirFecha } from '../../utilidades/fechas.js'
 
 export default {
@@ -8,9 +7,8 @@ export default {
   emoji: '🗓️',
   descripcion: 'Muestra tus recordatorios de este chat',
 
-  async ejecutar({ msg, chat, responder, frase }) {
-    const autor = jidNormalizedUser(msg.key.participant || chat)
-    const mios = agenda.todos().filter(r => r.chat === chat && r.autor === autor).sort((a, b) => a.proximo - b.proximo)
+  async ejecutar({ chat, autor, responder, frase }) {
+    const mios = agenda.todos().filter(r => r.chat === chat && (r.autor === autor || faltan(r).includes(autor))).sort((a, b) => a.proximo - b.proximo)
     if (!mios.length) return responder(frase('recordatorio.ninguno'))
     const lista = mios.map(r => frase('recordatorio.enLista', {
       id: r.id, asunto: r.asunto, proximo: escribirFecha(r.proximo), cada: escribirCada(r)

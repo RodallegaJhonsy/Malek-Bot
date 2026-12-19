@@ -1,10 +1,11 @@
-import { jidNormalizedUser } from 'baileys'
 import { agenda, MINIMO_ENTRE_AVISOS } from '../../nucleo/agenda.js'
 import { cuantoFalta, DIA, diasHasta, escribirCada, escribirDia, escribirFecha, escribirHora, HORA, leerFecha, MINUTO, repeticion } from '../../utilidades/fechas.js'
 import { preguntarIA } from '../../utilidades/ia.js'
 import { textoCitado } from '../../utilidades/lectura.js'
+import { contextoDe, mismaPersona } from '../../utilidades/personas.js'
 
 const POR_PERSONA = 10
+const MENCIONES = 15
 const LETRAS = 600
 const MAXIMO = 2 * 365 * DIA
 const UNIDADES = ['ninguna', 'minutos', 'horas', 'dias', 'semanas', 'meses']
@@ -20,9 +21,10 @@ const ESQUEMA = {
     primerAviso: { type: ['string', 'null'], description: 'Cuándo enviar el primer aviso, AAAA-MM-DDTHH:MM' },
     repetirCada: { type: 'integer', description: 'Cada cuántas unidades se repite. 0 si es un solo aviso' },
     unidad: { type: 'string', enum: UNIDADES },
+    incluirAutor: { type: 'boolean', description: 'true si el aviso también es para quien escribe ("recuérdame", "recuérdanos"); false si es solo para otros ("recuérdale a @persona1")' },
     hasta: { type: ['string', 'null'], description: 'Último día de los avisos, AAAA-MM-DDTHH:MM. null si no tiene fin' }
   },
-  required: ['estado', 'pregunta', 'asunto', 'fechaEvento', 'eventoConHora', 'primerAviso', 'repetirCada', 'unidad', 'hasta']
+  required: ['estado', 'pregunta', 'asunto', 'fechaEvento', 'eventoConHora', 'primerAviso', 'repetirCada', 'unidad', 'incluirAutor', 'hasta']
 }
 
 function instrucciones() {
@@ -46,6 +48,7 @@ Reglas:
 - Si el evento no tiene hora, ponle las 07:00 y eventoConHora en false.
 - "Cada 24 horas" y "todos los días" son 1 dias.
 - Si pide algo sin evento ("recuérdame tomar agua cada 2 horas"), fechaEvento es null.
+- "@persona1", "@persona2"... son las personas mencionadas. El bot ya las menciona: no las pongas en "asunto".
 - "asunto" va en las palabras de la persona, sin inventar detalles.`
 }
 
@@ -54,7 +57,7 @@ function formaCorta(texto) {
   const m = /^(?:en\s+)?(\d{1,3})\s*(m|min|minutos?|h|horas?|d|d[ií]as?)\s+(?:para\s+|que\s+)?(\S.*)$/is.exec(texto)
   if (!m || /\bcada\b/i.test(m[3])) return
   const unidad = { m: MINUTO, h: HORA, d: DIA }[m[2][0].toLowerCase()]
-  return { asunto: m[3], inicio: Date.now() + Number(m[1]) * unidad, evento: null, cada: 0, unidad: 'ninguna', hasta: null }
+  return { asunto: m[3], inicio: Date.now() + Number(m[1]) * unidad, evento: null, cada: 0, unidad: 'ninguna', hasta: null, incluirAutor: true }
 }
 
 // Revisa lo que entendió la IA. Devuelve los datos listos o el nombre del problema.
@@ -81,7 +84,7 @@ function revisar(r) {
   const fin = r.hasta ? leerFecha(r.hasta) : null
   const hasta = cada ? (evento ?? fin ?? null) : null
   if (hasta && hasta < inicio) return 'noEntendi'
-  return { asunto, inicio, evento, cada, unidad, hasta, eventoConHora: !!r.eventoConHora }
+  return { asunto, inicio, evento, cada, unidad, hasta, eventoConHora: !!r.eventoConHora, incluirAutor: r.incluirAutor !== false }
 }
 
 export default {
@@ -92,10 +95,14 @@ export default {
   uso: '<qué y cuándo>',
   segundosMaximos: 120,
 
-  async ejecutar({ msg, chat, texto, responder, fallar, frase }) {
+  async ejecutar({ msg, chat, autor, texto: original, idsDelBot, responder, fallar, frase }) {
+    // A la IA se le manda "@persona1" y no el número de nadie
+    let n = 0
+    const texto = original.replace(/@\d{5,}/g, () => `@persona${++n}`)
+    const mencionados = [...new Set(contextoDe(msg).mentionedJid ?? [])].filter(p => !mismaPersona({ id: p }, idsDelBot))
     if (!texto) fallar(frase('recordatorio.sinTexto'))
     if (texto.length > LETRAS) fallar(frase('recordatorio.muyLargo', { maximo: LETRAS }))
-    const autor = jidNormalizedUser(msg.key.participant || chat)
+    if (mencionados.length > MENCIONES) fallar(frase('recordatorio.muchasPersonas', { maximo: MENCIONES }))
     if (agenda.todos().filter(r => r.autor === autor).length >= POR_PERSONA) fallar(frase('recordatorio.muchos', { maximo: POR_PERSONA }))
 
     let datos = formaCorta(texto)
@@ -112,9 +119,10 @@ export default {
       datos = revisar(r)
       if (typeof datos === 'string') fallar(frase(`recordatorio.${datos}`))
     }
-    const { eventoConHora, ...guardar } = datos
-    guardar.asunto = [...guardar.asunto.replace(/\s+/g, ' ')].slice(0, 200).join('')
-    const r = await agenda.agregar({ chat, autor, ...guardar })
+    const { eventoConHora, incluirAutor, ...guardar } = datos
+    const personas = [...new Set([...(incluirAutor || !mencionados.length ? [autor] : []), ...mencionados])]
+    guardar.asunto = [...(guardar.asunto.replace(/\ba?\s*@persona\d+\s*(?:y\b\s*)?/gi, ' ').replace(/\s+/g, ' ').trim() || 'Recordatorio')].slice(0, 200).join('')
+    const r = await agenda.agregar({ chat, autor, personas, ...guardar })
 
     const hoy = diasHasta(r.proximo) === 0
     const variables = {
@@ -124,6 +132,12 @@ export default {
       proximo: hoy ? `hoy, ${escribirHora(r.proximo)}` : escribirFecha(r.proximo),
       cada: escribirCada(r)
     }
-    await responder(frase(r.evento ? 'recordatorio.listoConFecha' : 'recordatorio.listo', variables), `recordatorio ${r.id}, ${variables.cada}`)
+    const solos = personas.length === 1 && personas[0] === autor
+    const para = solos ? '' : frase('recordatorio.para', { personas: personas.map(p => `@${p.split('@')[0]}`).join(' ') })
+    const otros = personas.filter(p => p !== autor)
+    await responder({
+      text: frase(r.evento ? 'recordatorio.listoConFecha' : 'recordatorio.listo', variables, para),
+      mentions: otros
+    }, `recordatorio ${r.id}, ${variables.cada}`)
   }
 }

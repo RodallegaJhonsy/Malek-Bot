@@ -8,13 +8,15 @@ Bot de WhatsApp para grupos, hecho con [Baileys](https://baileys.wiki). Se edita
 configuracion/
   mensajes.json     todos los textos, reacciones y el diseño del menú
   ajustes.json      nombre, prefijo y comportamiento
+contenido/          preguntas, banderas, idiomas y palabras de los juegos
 plantillas/
   comando.js        modelo para crear comandos
 src/
   comandos/         cada carpeta es una categoría del menú
     general/        menu, ping
     admin/          info, kick, open, close, link, resetlink, promote, demote, delete, tagall
-    tools/          sticker, toimg, ttp, tomp3, tts, comprimir, qr, leerqr, recordatorio, recordatorios, cancelar
+    juegos/         dado, moneda, bandera, trivia, idioma, palabra, rendirse
+    tools/          sticker, toimg, ttp, tomp3, tts, comprimir, qr, leerqr, recordatorio, recordatorios, hecho, cancelar
     dueno/          reiniciar
   nucleo/           el motor: conexión, permisos, recarga (no hace falta tocarlo)
   utilidades/       terminal, textos y lectura de mensajes
@@ -37,6 +39,21 @@ Solo los usan los admins del grupo, incluido el dueño del bot: si no es admin d
 
 La persona se señala con @, respondiendo a su mensaje o con su número completo. `!kick` no saca a admins, al bot ni a su dueño.
 
+## Juegos
+
+| Comando | Cómo se juega |
+|---|---|
+| `!dado` / `!moneda` | sticker animado con el resultado |
+| `!bandera` / `!idioma` | se responde al mensaje; 10 segundos si es fácil y 15 si es difícil |
+| `!trivia` | se escribe A, B, C o D; un intento por persona |
+| `!palabra` | palabra de 5 letras en 6 intentos, entre todos. `!rendirse` la termina |
+
+`!bandera facil` o `!bandera dificil` elige el nivel; también sirve con `!idioma` y `!trivia`.
+
+**No se repiten:** cada grupo tiene su propia baraja por juego, y nada vuelve a salir hasta que se acabe toda. Se guarda en `datos/juegos.json`.
+
+**Agregar contenido:** edita los archivos de `contenido/` y ejecuta `npm run revisar`. En `trivia.json`, cada línea es una pregunta con su respuesta correcta y tres incorrectas. La lista de palabras válidas viene de [an-array-of-spanish-words](https://www.npmjs.com/package/an-array-of-spanish-words) (licencia MIT, Zeke Sikelianos). Las secretas son las más usadas en español, según wordfreq. Las frases largas de los idiomas son de la Declaración Universal de los Derechos Humanos.
+
 ## Stickers
 
 `!sticker` junto a una foto o un video, o respondiendo a uno. `!sticker recortar` llena todo el cuadro. De los videos usa los primeros 6 segundos.
@@ -52,6 +69,10 @@ Se escriben como se le dirían a un amigo, y Gemini entiende la fecha:
 - `!recordatorio 20m apagar el arroz` (esta forma corta no usa la IA)
 
 `!recordatorios` muestra los tuyos y `!cancelar 3` borra uno. Se guardan en `datos/`, así que sobreviven a los reinicios.
+
+- `!recordatorio recuérdanos a @Ana y a @Luis entregar el trabajo el 22, cada día`: menciona a todos. Con "recuérdale a @Ana" avisa solo a Ana.
+
+Cuando alguien termina, responde al aviso con "ya", "listo" o "ya la hice" (o usa `!hecho`). A esa persona no se le recuerda más; cuando terminan todos, se acaba solo. Los que se repiten sin fecha final vuelven en la próxima.
 
 **Clave de Gemini.** Se saca en https://aistudio.google.com/apikey. En Termux: `bash bot.sh ia`. En el PC: `GEMINI_API_KEY=` en `.env`. Nunca la pongas en otro archivo ni en un chat.
 

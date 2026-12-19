@@ -3,9 +3,13 @@ import { ajustes, privado } from '../utilidades/ajustes.js'
 import * as consola from '../utilidades/consola.js'
 import { categorias, frase as fraseBase, tarjeta } from '../utilidades/frases.js'
 import { describir, describirCitado, identidades, leerTexto, numeroDe } from '../utilidades/lectura.js'
+import { contextoDe } from '../utilidades/personas.js'
 import { Problema } from '../utilidades/problema.js'
+import { distancia } from '../utilidades/textos.js'
+import { atenderHecho } from './agenda.js'
 import { comandos } from './comandos.js'
 import { grupos } from './grupos.js'
+import { atenderJuegos } from './juegos.js'
 
 class Fallo extends Error {} // error esperado: su texto se le muestra a la persona
 class Demora extends Error {}
@@ -18,18 +22,6 @@ const usoDe = c => `${ajustes.prefijo}${c.nombre}${c.uso ? ` ${c.uso}` : ''}`
 const CODIGOS_DE_RED = /ENOTFOUND|EAI_AGAIN|ECONNRESET|ECONNREFUSED|ETIMEDOUT|ENETUNREACH|EHOSTUNREACH|UND_ERR/
 const esDeRed = e => CODIGOS_DE_RED.test(`${e?.code} ${e?.cause?.code}`) || e?.message === 'fetch failed' || e?.name === 'TimeoutError'
 
-// Cuántas letras hay que cambiar para ir de una palabra a otra
-function distancia(a, b) {
-  let fila = Array.from({ length: b.length + 1 }, (_, i) => i)
-  for (let i = 1; i <= a.length; i++) {
-    const nueva = [i]
-    for (let j = 1; j <= b.length; j++) {
-      nueva[j] = Math.min(fila[j] + 1, nueva[j - 1] + 1, fila[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1))
-    }
-    fila = nueva
-  }
-  return fila[b.length]
-}
 function parecido(nombre, lista) {
   const limite = nombre.length <= 4 ? 1 : 2
   const [mejor] = lista
@@ -104,11 +96,11 @@ export function crearManejador(sock, { reiniciar } = {}) {
         esComando: pareceComando
       })
     }
-    if (!pareceComando) return
     if (ajustes.soloEnGrupos && !esGrupo && !esDueno) return
 
     // ── Herramientas para responder ──
-    const comando = comandos.buscar(nombre)
+    const comando = pareceComando ? comandos.buscar(nombre) : undefined
+    const autor = jidNormalizedUser(key.participant || chat)
     const frase = (ruta, variables, extra) =>
       fraseBase(ruta, {
         bot: ajustes.nombreBot,
@@ -134,6 +126,17 @@ export function crearManejador(sock, { reiniciar } = {}) {
     const terminar = async (reaccion, aviso) => {
       await reaccionar(reaccion)
       if (aviso) await Promise.resolve(responder(aviso)).catch(e => consola.error('No se pudo responder', e))
+    }
+
+    // ── Respuestas a un juego o a un recordatorio ──
+    if (!pareceComando) {
+      const respuesta = {
+        sock, msg, chat, autor, usuario, texto, frase, responder, reaccionar,
+        ids: identidades(key),
+        citado: contextoDe(msg).stanzaId || undefined
+      }
+      if (texto && !(await atenderJuegos(respuesta))) await atenderHecho(respuesta)
+      return
     }
 
     const ritmo = controlarRitmo(key.fromMe ? 'yo' : jidNormalizedUser(key.participant || chat))
@@ -171,7 +174,7 @@ export function crearManejador(sock, { reiniciar } = {}) {
 
       await reaccionar('cargando')
       const contexto = {
-        sock, msg, chat, usuario, numero, datos, esGrupo, esDueno, comandos, categorias, ajustes, frase, tarjeta, responder, usoDe, reiniciar,
+        sock, msg, chat, autor, usuario, numero, datos, esGrupo, esDueno, comandos, categorias, ajustes, frase, tarjeta, responder, usoDe, reiniciar,
         idsDelBot, esBotAdmin,
         rango: esDueno ? 'dueno' : esAdmin ? 'admin' : 'todos',
         texto: pedido.trim().slice(nombre.length).trim(),

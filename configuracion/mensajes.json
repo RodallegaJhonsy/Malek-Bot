@@ -25,16 +25,17 @@
         "  ㅤ۫ㅤ֢  {titulo:titulo}  𖦹"
       ],
       "linea": " ˖ ๋ {linea}",
-      "abajo": [
-        "    ╰    ─   ᗢ੭"
-      ]
+      "abajo": ["    ╰    ─   ᗢ੭"]
     },
     "tipos": {
       "info": { "emoji": "🔮", "adorno": "🌀" },
       "exito": { "emoji": "🎉", "adorno": "✨" },
       "error": { "emoji": "💥", "adorno": "🥀" },
       "permiso": { "emoji": "🔒", "adorno": "🚫" },
-      "aviso": { "emoji": "📝", "adorno": "💡" }
+      "aviso": { "emoji": "📝", "adorno": "💡" },
+      "juego": { "emoji": "🎮", "adorno": "🎲", "linea": "{linea}" },
+      "gano": { "emoji": "🏆", "adorno": "🎉" },
+      "perdio": { "emoji": "⏰", "adorno": "💤" }
     }
   },
 
@@ -68,31 +69,22 @@
     "faltanDatos": {
       "tipo": "aviso",
       "titulo": "Te faltó algo",
-      "texto": [
-        "Se usa así:",
-        "*{uso}*"
-      ]
+      "texto": ["Se usa así:", "*{uso}*"]
     },
     "soloDueno": {
       "tipo": "permiso",
       "titulo": "Zona privada",
-      "texto": [
-        "Ese comando es solo para el dueño 👑"
-      ]
+      "texto": ["Ese comando es solo para el dueño 👑"]
     },
     "soloAdmin": {
       "tipo": "permiso",
       "titulo": "Solo admins",
-      "texto": [
-        "Ese comando es para los admins del grupo ⭐"
-      ]
+      "texto": ["Ese comando es para los admins del grupo ⭐"]
     },
     "soloGrupo": {
       "tipo": "permiso",
       "titulo": "Solo en grupos",
-      "texto": [
-        "Úsalo dentro de un grupo 👥"
-      ]
+      "texto": ["Úsalo dentro de un grupo 👥"]
     },
     "botSinAdmin": {
       "tipo": "permiso",
@@ -296,7 +288,8 @@
       "titulo": "Recordatorio",
       "texto": [
         "⏰ {persona}",
-        "📝 *{asunto}*"
+        "📝 *{asunto}*",
+        "_Responde *ya* cuando la hagas_"
       ]
     },
     "avisoConFecha": {
@@ -305,7 +298,8 @@
       "texto": [
         "⏰ {persona}",
         "📝 *{asunto}*",
-        "📅 {falta}"
+        "📅 {falta}",
+        "_Responde *ya* cuando la hagas_"
       ]
     },
     "tarde": "🐢 Llego tarde: estuve apagado un rato.",
@@ -330,16 +324,12 @@
     "ninguno": {
       "tipo": "info",
       "titulo": "Tus recordatorios",
-      "texto": [
-        "No tienes ninguno en este chat 📭"
-      ]
+      "texto": ["No tienes ninguno en este chat 📭"]
     },
     "cancelado": {
       "tipo": "exito",
       "titulo": "Cancelado",
-      "texto": [
-        "🔕 Ya no te recordaré: *{asunto}*"
-      ]
+      "texto": ["🔕 Ya no te recordaré: *{asunto}*"]
     },
     "sinTexto": "Dime qué y cuándo. Ejemplo: *{prefijo}recordatorio el 25 tengo parcial, recuérdame cada 24 horas*",
     "muyLargo": "Máximo {maximo} letras por recordatorio.",
@@ -349,7 +339,105 @@
     "muySeguido": "Lo más seguido que puedo avisar es cada 30 minutos.",
     "muyLejos": "Solo puedo recordar cosas de los próximos 2 años.",
     "noExiste": "No encontré ese número en este chat. Mira los tuyos con *{prefijo}recordatorios*.",
-    "ajeno": "Ese recordatorio es de otra persona 🙅"
+    "ajeno": "Ese recordatorio no es tuyo 🙅",
+    "para": "👥 Para: {personas}",
+    "hecho": {
+      "completo": {
+        "tipo": "exito",
+        "titulo": "¡Bien hecho!",
+        "texto": ["✅ *{asunto}*", "Ya no te lo recuerdo más 💪"]
+      },
+      "faltan": {
+        "tipo": "exito",
+        "titulo": "¡Bien hecho!",
+        "texto": [
+          "✅ *{asunto}*",
+          "A ti ya no te lo recuerdo.",
+          "⏳ Faltan: {personas}"
+        ]
+      },
+      "sigue": {
+        "tipo": "exito",
+        "titulo": "¡Bien hecho!",
+        "texto": [
+          "✅ *{asunto}*",
+          "Por esta vez. Como se repite, te aviso en la próxima.",
+          "🔕 Para quitarlo: *{prefijo}cancelar {id}*"
+        ]
+      },
+      "cual": "¿Cuál hiciste? Mira el número en *{prefijo}recordatorios* y escribe *{prefijo}hecho número*."
+    },
+    "muchasPersonas": "Máximo {maximo} personas por recordatorio."
+  },
+
+  "juegos": {
+    "niveles": { "facil": "🟢 Fácil", "dificil": "🔴 Difícil" },
+    "bandera": {
+      "tipo": "juego",
+      "titulo": "¿De qué país es?",
+      "texto": [
+        "",
+        "> ⏱️ *{segundos} segundos*  ·  {nivel}",
+        "> 💬 _Responde a este mensaje o a la bandera_"
+      ]
+    },
+    "idioma": {
+      "tipo": "juego",
+      "titulo": "¿Qué idioma es?",
+      "texto": [
+        "",
+        "*“{texto}”*",
+        "",
+        "> ⏱️ *{segundos} segundos*  ·  {nivel}",
+        "> 💬 _Responde a este mensaje con el idioma o un país donde se hable_"
+      ]
+    },
+    "trivia": {
+      "tipo": "juego",
+      "titulo": "Trivia",
+      "texto": [
+        "{tema}",
+        "",
+        "*{pregunta}*",
+        "",
+        "`A`  {a}",
+        "`B`  {b}",
+        "`C`  {c}",
+        "`D`  {d}",
+        "",
+        "> ⏱️ *{segundos} segundos*  ·  {nivel}",
+        "> 💬 _Escribe la letra. Solo un intento por persona_"
+      ]
+    },
+    "gano": {
+      "tipo": "gano",
+      "titulo": "¡{usuario} acertó!",
+      "texto": ["*{respuesta}*", "⚡ En {tiempo} segundos"]
+    },
+    "tiempo": {
+      "tipo": "perdio",
+      "titulo": "Se acabó el tiempo",
+      "texto": ["Era: *{respuesta}*"]
+    },
+    "yaHayUno": "Ya hay una pregunta en juego. ¡Respondan esa primero! ⏱️",
+    "palabra": "*🔠 Palabra secreta*\n\n🟩 en su lugar\n🟨 está, pero en otro lugar\n⬛ no está\n\n> Responde a esta imagen con una palabra de *5 letras*\n> Intentos: *{quedan}*",
+    "palabraSigue": "*{usuario}* lo intentó\n\n> Intentos que quedan: *{quedan}*\n> Respondan a esta imagen",
+    "palabraGano": "🏆 *¡{usuario} la encontró!*\n\nEra *{secreta}*, en {intentos} intentos",
+    "palabraPerdio": "💀 *Se acabaron los intentos*\n\nEra *{secreta}*",
+    "palabraVencio": {
+      "tipo": "perdio",
+      "titulo": "Se acabó el tiempo",
+      "texto": ["La palabra era *{secreta}*"]
+    },
+    "rendicion": {
+      "tipo": "perdio",
+      "titulo": "Se rindieron",
+      "texto": ["La palabra era *{secreta}*"]
+    },
+    "cincoLetras": "Tiene que ser una palabra de *5 letras* 🔠",
+    "repetida": "*{intento}* ya la intentaron 🔁",
+    "noExiste": "No conozco la palabra *{intento}*. No gasta intento 📖",
+    "sinPartida": "No hay una palabra en juego. Empieza con *{prefijo}palabra*."
   },
 
   "grupo": {

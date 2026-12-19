@@ -52,8 +52,9 @@ function rellenar(texto, variables) {
 // Pone un texto dentro del diseño de "tarjetas". Tipos: info, exito, error, permiso, aviso (o los que agregues)
 export function tarjeta(tipo, titulo, texto) {
   const { diseno, tipos } = frases.tarjetas
-  const datos = { ...(Object.hasOwn(tipos, tipo) ? tipos[tipo] : tipos.info), titulo }
-  const lineas = unir(texto).split('\n').map(l => (l.trim() ? rellenar(diseno.linea, { ...datos, linea: l }) : ''))
+  const { linea: lineaPropia, ...estilo } = Object.hasOwn(tipos, tipo) ? tipos[tipo] : tipos.info
+  const datos = { ...estilo, lineaPropia, titulo }
+  const lineas = unir(texto).split('\n').map(l => (l.trim() ? rellenar(datos.lineaPropia ?? diseno.linea, { ...datos, linea: l }) : ''))
   return [rellenar(unir(diseno.arriba), datos), ...lineas, rellenar(unir(diseno.abajo), datos)].join('\n')
 }
 
