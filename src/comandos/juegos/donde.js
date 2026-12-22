@@ -35,6 +35,7 @@ export default {
     const datos = { region: lugar.region, segundos, nivel: frase(`juegos.niveles.${nivel}`) }
     LETRAS.forEach((l, i) => { datos[l.toLowerCase()] = nombre(opciones[i]) })
     await rondaRapida(ctx, {
+      nivel,
       segundos,
       unIntento: conOpciones,
       sueltas: t => (conOpciones && !!letraDe(t)) || escrito(t),

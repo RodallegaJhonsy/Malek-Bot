@@ -29,6 +29,7 @@ export default {
       caption: frase(i ? 'juegos.pixelPista' : 'juegos.pixel', { pista: i + 1, pistas: pistas.length, cada: CADA, nivel: frase(`juegos.niveles.${nivel}`) })
     })
     await rondaRapida(ctx, {
+      nivel,
       segundos: CADA * pistas.length,
       respuesta: objeto.nombre,
       acierta: t => acierta(t, [objeto.nombre, ...objeto.otros]),

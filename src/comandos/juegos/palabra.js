@@ -1,4 +1,5 @@
 import { abrirPartida, leerContenido, partidaDe, sinRepetir } from '../../nucleo/juegos.js'
+import { premiar } from '../../nucleo/progreso.js'
 import * as consola from '../../utilidades/consola.js'
 import { dibujarSvg, FUENTE } from '../../utilidades/dibujo.js'
 import { sinTildes } from '../../utilidades/textos.js'
@@ -95,7 +96,7 @@ export default {
         consola.resultado(gano ? 'exito' : 'datos', 'juegos/palabra', `${r.usuario}: ${intento}, quedan ${quedan}`)
         if (gano || !quedan) partida.terminar()
         const texto = gano ? 'palabraGano' : quedan ? 'palabraSigue' : 'palabraPerdio'
-        const variables = { usuario: r.usuario, secreta: secreta.toUpperCase(), intentos: juego.intentos.length, quedan }
+        const variables = { usuario: r.usuario, secreta: secreta.toUpperCase(), intentos: juego.intentos.length, quedan, premio: gano ? await premiar(r, 'palabra') : '' }
         if (gano) await r.reaccionar('exito')
         if (gano || !quedan) {
           return r.responder({ image: await pantalla(juego), mimetype: 'image/png', caption: frase(`juegos.${texto}`, variables) })

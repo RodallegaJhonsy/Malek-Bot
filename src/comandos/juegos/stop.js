@@ -1,4 +1,5 @@
 import { abrirPartida, exigirCupo, mezclar, sinRepetir } from '../../nucleo/juegos.js'
+import { premiar } from '../../nucleo/progreso.js'
 import * as consola from '../../utilidades/consola.js'
 import { COLOR, escrito, pantalla } from '../../utilidades/dibujo.js'
 import { preguntarIA } from '../../utilidades/ia.js'
@@ -68,7 +69,7 @@ export default {
         partida.terminar()
         consola.resultado('exito', 'juegos/stop', `${r.usuario} ganó con la ${letra}`)
         await r.reaccionar('exito')
-        await r.responder(frase('juegos.stopGano', { usuario: r.usuario, lista: marcar(() => true) }, conIA ? '' : frase('juegos.stopSinIA')))
+        await r.responder(frase('juegos.stopGano', { usuario: r.usuario, lista: marcar(() => true), premio: await premiar(r, 'stop') }, conIA ? '' : frase('juegos.stopSinIA')))
       }
     })
     try {

@@ -1,4 +1,5 @@
 import { abrirPartida, exigirCupo, leerContenido, sinRepetir } from '../../nucleo/juegos.js'
+import { premiar } from '../../nucleo/progreso.js'
 import * as consola from '../../utilidades/consola.js'
 import { COLOR, escrito, pantalla } from '../../utilidades/dibujo.js'
 import { sinTildes } from '../../utilidades/textos.js'
@@ -85,7 +86,7 @@ export default {
         const gano = [...secreta].every(l => juego.letras.has(l))
         if (gano || juego.fallos >= ERRORES) partida.terminar()
         await r.reaccionar(bien ? 'exito' : 'error')
-        if (gano) return r.responder(await imagen('ahorcadoGano', { usuario: r.usuario }))
+        if (gano) return r.responder(await imagen('ahorcadoGano', { usuario: r.usuario, premio: await premiar(r, 'ahorcado') }))
         if (juego.fallos >= ERRORES) return r.responder(await cerrar('ahorcadoPerdio'))
         partida.escuchar(await r.responder(await imagen('ahorcadoSigue')))
         partida.renovar()

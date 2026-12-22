@@ -20,6 +20,7 @@ export default {
     const nombres = lista => lista.flatMap(p => [p.pais, ...p.otros])
     const segundos = SEGUNDOS[nivel]
     await rondaRapida(ctx, {
+      nivel,
       segundos,
       respuesta: `${pais.bandera} ${pais.pais}`,
       acierta: t => acierta(t, nombres(validos), nombres(paises.filter(p => !validos.includes(p)))),

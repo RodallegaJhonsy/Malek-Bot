@@ -1,5 +1,6 @@
 import { abrirPartida, anotarRecord, crearMarcador, exigirLibre } from '../../nucleo/juegos.js'
 import { resuelve, retoNuevo } from '../../nucleo/retos.js'
+import { premiarPodio } from '../../nucleo/progreso.js'
 import * as consola from '../../utilidades/consola.js'
 
 const SEGUNDOS = 75
@@ -41,7 +42,7 @@ export default {
             const tiempo = ((Date.now() - inicio) / 1000).toFixed(0)
             consola.resultado('exito', 'juegos/tormenta', `lo lograron en ${tiempo} s`)
             await r.reaccionar('exito')
-            return r.responder(frase('juegos.tormentaGano', { ...datos(), tiempo }))
+            return r.responder(frase('juegos.tormentaGano', { ...datos(), tiempo, premio: await premiarPodio(ctx, marcador, 'tormenta') }))
           }
         }
         reto = await retoNuevo(chat)

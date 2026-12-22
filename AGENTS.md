@@ -11,6 +11,7 @@ Bot de WhatsApp para grupos de amigos. Node.js (ESM) + Baileys 7. Corre en Termu
 - `src/nucleo/` es el motor; no lo cambies para agregar un comando.
 - No uses dependencias que compilen código nativo (sharp, better-sqlite3, canvas): fallan en Termux. Para multimedia usa el `ffmpeg` de Termux.
 - Los juegos usan `src/nucleo/juegos.js`: `sinRepetir` para elegir contenido, `rondaRapida` para preguntas con reloj y `abrirPartida` para las largas (tipo `grupo` si juegan todos, o `juego-autor` si es personal), con `rendir` para que funcione `!rendirse`. Para dos jugadores usa `src/nucleo/duelo.js`; para adivinar logos, `src/nucleo/logos.js`. El contenido va en `contenido/`, no en el código.
+- Premios: al ganar un juego llama a `premiar(r, 'juego', { nivel })` o `premiarPodio(ctx, marcador, 'juego')` de `src/nucleo/progreso.js` y pon el texto que devuelven en `{premio}`, al final del mensaje de victoria. El valor del juego va en `configuracion/economia.json`; un juego que no esté allí no paga. `rondaRapida` ya lo hace si le pasas `nivel`.
 - Para guardar datos usa `abrirAlmacen` (`src/utilidades/almacen.js`). Para la IA usa `preguntarIA` (`src/utilidades/ia.js`): pide siempre un esquema y revisa la respuesta antes de usarla.
 - Nunca subas ni muestres `.env`, `sesion/`, `datos/` o `logs/`.
 - Después de cada cambio ejecuta `npm run revisar`.

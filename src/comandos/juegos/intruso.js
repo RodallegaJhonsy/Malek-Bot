@@ -49,6 +49,7 @@ export default {
 
     const segundos = SEGUNDOS[nivel]
     await rondaRapida(ctx, {
+      nivel,
       segundos,
       unIntento: true,
       sueltas: t => !!letraDe(t),

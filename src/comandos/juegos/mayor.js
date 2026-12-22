@@ -1,4 +1,5 @@
 import { abrirPartida, anotarRecord, elegir, exigirCupo } from '../../nucleo/juegos.js'
+import { premiar } from '../../nucleo/progreso.js'
 import * as consola from '../../utilidades/consola.js'
 import { COLOR, escrito, pantalla } from '../../utilidades/dibujo.js'
 import { sinTildes } from '../../utilidades/textos.js'
@@ -56,7 +57,7 @@ export default {
           partida.terminar()
           consola.resultado('exito', 'juegos/mayor', `${usuario} llegó a ${racha}`)
           await r.reaccionar(bien ? 'exito' : 'error')
-          return r.responder(await imagen('mayorFin', antes, bien ? 'bien' : 'mal', await record()))
+          return r.responder(await imagen('mayorFin', antes, bien ? 'bien' : 'mal', { ...(await record()), premio: await premiar(r, 'mayor', { aciertos: racha }) }))
         }
         partida.escuchar(await r.responder(await imagen('mayorSigue', antes, 'bien')))
         partida.renovar()

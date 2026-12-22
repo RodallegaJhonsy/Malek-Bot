@@ -1,4 +1,5 @@
 import { abrirPartida, crearMarcador, exigirCupo, leerContenido, sinRepetir } from '../../nucleo/juegos.js'
+import { premiarPodio } from '../../nucleo/progreso.js'
 import * as consola from '../../utilidades/consola.js'
 import { preguntarIA } from '../../utilidades/ia.js'
 import { Problema } from '../../utilidades/problema.js'
@@ -40,8 +41,8 @@ export default {
     const usadas = new Set([base(primera)])
     let dudas = DUDAS
 
-    const final = () => {
-      const datos = { usuario: marcador.lider(), total: cadena.length - 1, podio: marcador.podio(), ultima: cadena.at(-1).palabra }
+    const final = async () => {
+      const datos = { usuario: marcador.lider(), total: cadena.length - 1, podio: marcador.podio(), ultima: cadena.at(-1).palabra, premio: await premiarPodio(ctx, marcador, 'asociacion', { minimo: 2 }) }
       return frase(`juegos.${!datos.podio ? 'asociacionNadie' : datos.usuario ? 'asociacionGano' : 'asociacionEmpate'}`, datos)
     }
 
@@ -78,20 +79,20 @@ export default {
       segundos: 45,
       sueltas: t => esPalabra(t) || DUDA.test(t.trim()),
       rendir: final,
-      alVencer: () => sock.sendMessage(chat, { text: final() }),
+      alVencer: async () => sock.sendMessage(chat, { text: await final() }),
       async alResponder(r) {
         if (DUDA.test(r.texto.trim())) return dudar(r)
         if (!esPalabra(r.texto)) return
         if (r.autor === cadena.at(-1).autor) return r.reaccionar('espera') // no vale jugar dos veces seguidas
         if (usadas.has(base(r.texto))) return r.reaccionar('repetido')
         usadas.add(base(r.texto))
-        cadena.push({ palabra: r.texto.trim().toLowerCase(), autor: r.autor, usuario: r.usuario })
+        cadena.push({ palabra: r.texto.trim().toLowerCase(), autor: r.autor, usuario: r.usuario, ids: r.ids })
         marcador.sumar(r)
         partida.renovar(tiempoPara(cadena.length))
         await r.reaccionar('exito')
         if (cadena.length > MAXIMO) {
           partida.terminar()
-          await sock.sendMessage(chat, { text: final() })
+          await sock.sendMessage(chat, { text: await final() })
         }
       }
     })

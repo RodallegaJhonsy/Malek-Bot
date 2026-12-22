@@ -1,4 +1,5 @@
 import { abrirPartida, exigirCupo, LETRAS, letraDe, mezclar } from '../../nucleo/juegos.js'
+import { premiar } from '../../nucleo/progreso.js'
 import * as consola from '../../utilidades/consola.js'
 import { COLOR, COLOR_LETRA, escrito, pantalla } from '../../utilidades/dibujo.js'
 
@@ -62,7 +63,7 @@ export default {
         if (gano || !juego.vidas) partida.terminar()
         await r.reaccionar(casilla.trampa ? 'explota' : 'exito')
         const clave = gano ? 'caminoGano' : !juego.vidas ? 'caminoPerdio' : casilla.trampa ? 'caminoTrampa' : 'caminoSigue'
-        const m = await r.responder(await imagen(clave, { usuario: r.usuario }, gano || !juego.vidas))
+        const m = await r.responder(await imagen(clave, { usuario: r.usuario, premio: gano ? await premiar(r, 'caminominado') : '' }, gano || !juego.vidas))
         if (!partida.viva) return
         partida.escuchar(m)
         partida.renovar()

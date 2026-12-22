@@ -1,4 +1,5 @@
 import { abrirPartida, azar, crearMarcador, elegir, exigirCupo, leerContenido, mezclar, sinRepetir } from '../../nucleo/juegos.js'
+import { premiarPodio } from '../../nucleo/progreso.js'
 import * as consola from '../../utilidades/consola.js'
 import { COLOR, escrito, pantalla } from '../../utilidades/dibujo.js'
 import { sinTildes } from '../../utilidades/textos.js'
@@ -86,7 +87,7 @@ export default {
         consola.resultado('exito', 'juegos/sopa', `${r.usuario} encontró ${p.palabra}, faltan ${faltan}`)
         if (!faltan) partida.terminar() // el reloj no se renueva: los minutos son para toda la sopa
         await r.reaccionar('exito')
-        partida.escuchar(await r.responder(await imagen(faltan ? 'sopaSigue' : 'sopaGano', { usuario: r.usuario, palabra: p.palabra, faltan })))
+        partida.escuchar(await r.responder(await imagen(faltan ? 'sopaSigue' : 'sopaGano', { usuario: r.usuario, palabra: p.palabra, faltan, premio: faltan ? '' : await premiarPodio(ctx, marcador, 'sopa') })))
       }
     })
     try {

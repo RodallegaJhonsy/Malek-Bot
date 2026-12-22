@@ -8,16 +8,17 @@ Bot de WhatsApp para grupos, hecho con [Baileys](https://baileys.wiki). Se edita
 configuracion/
   mensajes.json     todos los textos, reacciones y el diseño del menú
   ajustes.json      nombre, prefijo y comportamiento
+  economia.json     monedas, XP, rangos y límites contra el farmeo
 contenido/          preguntas, banderas, idiomas y palabras de los juegos
 plantillas/
   comando.js        modelo para crear comandos
 src/
   comandos/         cada carpeta es una categoría del menú
-    general/        menu, ping
+    general/        menu, ping, perfil, top, baltop
     admin/          info, kick, open, close, link, resetlink, promote, demote, delete, tagall, warn, mute, unmute, ban, unban, antilink, antispam, welcome, goodbye, setdesc
     juegos/         dado, moneda, bandera, trivia, idioma, palabra, rendirse, pixel, zoom, mapamundi, intruso, estimacion, conexiones, jeroglifico, ahorcado, anagrama, definicion, rapidez, sopa, asociacion, tictactoe, mayor, dados21, caminominado, candado, detecta, tormenta, intruso2, desaparecido, donde, marca, app, penales, stop, damas
     tools/          sticker, toimg, ttp, tomp3, tts, comprimir, qr, leerqr, recordatorio, recordatorios, hecho, cancelar
-    dueno/          reiniciar
+    dueno/          reiniciar, estado, bot, bloquear, desbloquear, anuncio
   nucleo/           el motor: conexión, permisos, recarga (no hace falta tocarlo)
   utilidades/       terminal, textos y lectura de mensajes
 herramientas/       crear y revisar comandos
@@ -97,6 +98,39 @@ Casi ninguno de estos necesita que se responda al mensaje responder al mensaje: 
 **No se repiten:** cada grupo tiene su propia baraja por juego, y nada vuelve a salir hasta que se acabe toda. Se guarda en `datos/juegos.json`.
 
 **Agregar contenido:** edita los archivos de `contenido/` y ejecuta `npm run revisar`. En `trivia.json`, cada línea es una pregunta con su respuesta correcta y tres incorrectas. En `conexiones.json`, `claves` son las palabras que cuentan como acierto, y hacen falta al menos 5 `palabras`. `definiciones.json` alimenta `!definicion`, `!ahorcado` y `!anagrama`. `parecidos.json` son las parejas de `!intruso2`. `fotos.json` y `logos.json` guardan nombres de archivo de Wikimedia Commons; en los logos, `ver` es la parte que se muestra (ancho y alto, de 0 a 1), para tapar el nombre. En `categorias.json` (para `!intruso`, `!sopa` y `!ahorcado`), las categorías de la misma `familia` se mezclan en el nivel difícil. La lista de palabras válidas viene de [an-array-of-spanish-words](https://www.npmjs.com/package/an-array-of-spanish-words) (licencia MIT, Zeke Sikelianos). Las secretas son las más usadas en español, según wordfreq. Las licencias de los dibujos, el mapa y las ciudades están en `contenido/licencias.txt`. Las frases largas de los idiomas son de la Declaración Universal de los Derechos Humanos.
+
+## Monedas, XP y rangos
+
+Cada grupo lleva su propia cuenta (`datos/progreso.json`). Todos los números se cambian en `configuracion/economia.json`, sin reiniciar.
+
+| Se gana | Cómo |
+|---|---|
+| 🪙 Monedas + ✨ XP | ganando juegos. Las preguntas rápidas dan 8–15, los juegos largos 20–30; el nivel difícil da 50 % más. En `!sopa`, `!rapidez`, `!detecta`, `!tormenta` y `!asociacion` cobra el podio: 1.° completo, 2.° 60 %, 3.° 35 % |
+| ✨ XP | hablando en el grupo (2–4 por mensaje) y usando comandos (2 por comando) |
+| 🎖️ Rango | por victorias que pagaron, en japonés y al estilo de *Tensei Shitara Slime Datta Ken*: Suraimu, Goburin (3), Hobugoburin (8), Ōga (15), Kijin (25), Tenpesuto Urufu (40), Majin (60), Akuma (85), Jōi Akuma (115), Āku Dēmon (150), Dēmon Rōdo (200), Maō (260), Okutaguramu (330), Shinnaru Maō (420), Bōfūryū (520), Ryūshu (650), Seiōryū (800). El dueño tiene uno propio: 🌟 Sōzōshin (創造神), que se cambia en `rangoDelDueno` |
+
+**Contra el farmeo:**
+- 20 victorias pagadas por persona al día; desde la 11 pagan la mitad.
+- Contra la misma persona (`!tictactoe`, `!damas`) solo pagan 3 victorias al día.
+- Grupos con menos de 3 personas (sin contar el bot) no dan nada.
+- `!rapidez`, `!asociacion` y `!estimacion` necesitan al menos 2 jugadores para pagar.
+- `!dados21` solo paga si te plantas; rendirte o dejar pasar el tiempo no cuenta. `!mayor` paga desde 3 aciertos. `!dado` y `!moneda` no pagan.
+- Chat: un mensaje con XP por minuto, de 2 palabras y 8 letras o más, sin repetir el anterior, máximo 120 XP al día.
+- Comandos: uno con XP cada 30 s, máximo 40 XP al día.
+
+`!perfil` muestra una tarjeta con la foto, nivel, monedas, victorias y puesto. El teléfono sale con la mitad oculta (`+57 300 ••• ••12`); para mostrarlo completo pon `"telefonoCompletoEnPerfil": true` en `ajustes.json`. Si WhatsApp esconde el número de alguien, el bot tampoco lo sabe.
+
+## Comandos del dueño
+
+| Comando | Hace |
+|---|---|
+| `!estado` | memoria, batería, tiempo encendido, consultas de IA y grupos |
+| `!bot off` / `!bot on` | apaga o enciende el bot en ese grupo, sin sacarlo. Apagado no responde, no modera ni saluda |
+| `!bloquear @persona` o `!bloquear 57300...` | esa persona no puede usar el bot en ningún grupo |
+| `!desbloquear` | sin nada muestra la lista; con `@persona`, número o puesto (`!desbloquear 1`) la quita |
+| `!anuncio texto` | lo envía a todos los grupos encendidos, uno cada 2–4 s, y avisa al terminar |
+
+La batería en Termux se lee con `termux-battery-status`: instala `pkg install termux-api` y la app **Termux:API** (de F-Droid, la misma tienda de Termux).
 
 ## Stickers
 
@@ -197,6 +231,7 @@ Los comandos y textos entran sin apagar el bot. Si cambió el motor, el bot lo p
 | `segundosEntreComandos` | pausa por persona |
 | `segundosMaximosPorComando` | pasado ese tiempo cuenta como error |
 | `mostrarEnTerminal` | `grupos`, `todos` (incluye privados) o `comandos` |
+| `telefonoCompletoEnPerfil` | `true` muestra el número completo en `!perfil` (por defecto `false`) |
 
 ## Instalación en Termux
 

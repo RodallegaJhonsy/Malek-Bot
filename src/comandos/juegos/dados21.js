@@ -1,4 +1,5 @@
 import { abrirPartida, azar, exigirCupo } from '../../nucleo/juegos.js'
+import { premiar } from '../../nucleo/progreso.js'
 import * as consola from '../../utilidades/consola.js'
 import { COLOR, escrito, pantalla } from '../../utilidades/dibujo.js'
 import { sinTildes } from '../../utilidades/textos.js'
@@ -39,19 +40,20 @@ export default {
     const banca = []
     // La letra de las pantallas no trae emojis ni letras raras
     const nombre = usuario.replace(/[^\p{Script=Latin}\p{N} .-]/gu, '').trim().slice(0, 18) || 'Tú'
-    const imagen = async (clave, colores = [COLOR.borde, COLOR.borde]) => ({
+    const imagen = async (clave, colores = [COLOR.borde, COLOR.borde], premio = '') => ({
       image: await pantalla('Veintiuno', banca.length ? 610 : 360, fila(mios, 106, nombre, colores[0]) + (banca.length ? fila(banca, 356, ajustes.nombreBot, colores[1]) : '')),
       mimetype: 'image/png',
-      caption: frase(`juegos.${clave}`, { usuario, total: suma(mios), banca: suma(banca), segundos: SEGUNDOS })
+      caption: frase(`juegos.${clave}`, { usuario, total: suma(mios), banca: suma(banca), segundos: SEGUNDOS, premio })
     })
     // Se planta: ahora lanza el bot y se comparan
-    async function comparar() {
+    // Solo paga si el jugador se plantó: perder el tiempo o rendirse no da monedas
+    async function comparar(pagar = false) {
       while (suma(banca) < BANCA) banca.push(dado())
       const yo = suma(mios), bot = suma(banca)
       const gano = bot > 21 || yo > bot
       consola.resultado('exito', 'juegos/dados21', `${usuario} ${yo}, bot ${bot}`)
       if (yo === bot) return imagen('dados21Empate', [COLOR.casi, COLOR.casi])
-      return imagen(gano ? 'dados21Gano' : 'dados21Perdio', gano ? [COLOR.bien, COLOR.mal] : [COLOR.mal, COLOR.bien])
+      return imagen(gano ? 'dados21Gano' : 'dados21Perdio', gano ? [COLOR.bien, COLOR.mal] : [COLOR.mal, COLOR.bien], gano && pagar ? await premiar(ctx, 'dados21') : '')
     }
 
     const partida = abrirPartida(chat, tipo, {
@@ -66,7 +68,7 @@ export default {
         const total = suma(mios)
         if (jugada === 'planto' || total >= 21) {
           partida.terminar()
-          return r.responder(total > 21 ? await imagen('dados21SePaso', [COLOR.mal]) : await comparar())
+          return r.responder(total > 21 ? await imagen('dados21SePaso', [COLOR.mal]) : await comparar(true))
         }
         partida.escuchar(await r.responder(await imagen('dados21Sigue')))
         partida.renovar()

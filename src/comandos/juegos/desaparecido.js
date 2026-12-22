@@ -26,6 +26,7 @@ export default {
     let listo = false // mientras memorizan, las letras sueltas no cuentan
 
     await rondaRapida(ctx, {
+      nivel,
       segundos: SEGUNDOS,
       unIntento: true,
       sueltas: t => listo && (!!letraDe(t) || opciones.includes(t.trim())),

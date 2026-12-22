@@ -6,7 +6,7 @@ const probar = async (nombre, accion) => {
   try { return await accion() } catch (e) { errores.push(`${nombre}: ${e.message}`) }
 }
 
-for (const m of ['nucleo/conexion', 'nucleo/manejador', 'nucleo/recarga', 'nucleo/comandos', 'nucleo/agenda', 'nucleo/moderacion', 'nucleo/juegos', 'nucleo/retos', 'nucleo/duelo', 'nucleo/logos', 'utilidades/bitacora', 'utilidades/dibujo']) {
+for (const m of ['nucleo/conexion', 'nucleo/manejador', 'nucleo/recarga', 'nucleo/comandos', 'nucleo/agenda', 'nucleo/moderacion', 'nucleo/juegos', 'nucleo/retos', 'nucleo/duelo', 'nucleo/logos', 'nucleo/progreso', 'nucleo/control', 'utilidades/bitacora', 'utilidades/dibujo']) {
   await probar(`src/${m}.js`, () => import(`../src/${m}.js`))
 }
 const { cargarAjustes } = (await probar('ajustes', () => import('../src/utilidades/ajustes.js'))) ?? {}
@@ -18,6 +18,11 @@ if (!soloMotor && !errores.length) {
   const { cargarComandos, comandos } = await import('../src/nucleo/comandos.js')
   errores.push(...(await cargarComandos()))
   for (const c of comandos.lista()) console.log(`✔ ${c.categoria}/${c.nombre}`)
+  const { economia } = await import('../src/nucleo/progreso.js')
+  const e = await probar('economia.json', economia)
+  for (const juego of Object.keys(e?.juegos ?? {})) if (!comandos.buscar(juego)) errores.push(`economia.json: no hay un juego "${juego}"`)
+  if (e && !e.rangos.every(([desde], i) => i ? desde > e.rangos[i - 1][0] : desde === 0)) errores.push('economia.json: los rangos deben empezar en 0 e ir de menor a mayor')
+  if (e && !e.rangos.every(r => r.length === 4)) errores.push('economia.json: cada rango lleva [victorias, emoji, nombre, japonés]')
 }
 if (!soloMotor) {
   const { leerContenido } = await import('../src/nucleo/juegos.js')

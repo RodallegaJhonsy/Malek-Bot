@@ -1,5 +1,6 @@
 import { abrirPartida, azar, elegir, exigirCupo } from '../../nucleo/juegos.js'
 import { prepararDuelo } from '../../nucleo/duelo.js'
+import { premiar } from '../../nucleo/progreso.js'
 import * as consola from '../../utilidades/consola.js'
 import { duenoDe, esReina, mejoresTurnos, mover, pasosDe, tableroInicial, turnosDe } from '../../utilidades/damas.js'
 import { COLOR, escrito, pantalla } from '../../utilidades/dibujo.js'
@@ -113,7 +114,9 @@ export default {
         if (gano || sinComer >= SIN_COMER) {
           partida.terminar()
           consola.resultado('exito', 'juegos/damas', gano ? `ganó ${nombres[gano]}` : 'empate')
-          return r.responder(await imagen(!gano ? 'damasEmpate' : gano === 2 && contraBot ? 'damasPerdio' : 'damasGano', { ganador: nombres[gano] }, true))
+          const humano = gano && !(gano === 2 && contraBot)
+          const premio = humano ? await premiar(r, 'damas', { nivel: duelo.nivel, amigo: !contraBot, rival: contraBot ? undefined : gano === 1 ? mentions[0] : ctx.autor }) : ''
+          return r.responder(await imagen(!gano ? 'damasEmpate' : humano ? 'damasGano' : 'damasPerdio', { ganador: nombres[gano], premio }, true))
         }
         partida.escuchar(await r.responder(await imagen(cadena === undefined ? 'damasSigue' : 'damasCadena', { delBot, de: cadena === undefined ? '' : nombreDe(cadena) })))
         partida.renovar()

@@ -40,6 +40,7 @@ export default {
     const segundos = SEGUNDOS[nivel]
     const mitad = segundos / 2
     await rondaRapida(ctx, {
+      nivel,
       segundos,
       sueltas: mismasLetras,
       respuesta: palabra,

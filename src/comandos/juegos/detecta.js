@@ -1,4 +1,5 @@
 import { abrirPartida, crearMarcador, exigirCupo, leerContenido, mezclar, nivelPedido } from '../../nucleo/juegos.js'
+import { premiarPodio } from '../../nucleo/progreso.js'
 import * as consola from '../../utilidades/consola.js'
 import { COLOR, dibujarSvg, escrito, leerDibujos, pantalla } from '../../utilidades/dibujo.js'
 
@@ -68,7 +69,7 @@ export default {
         consola.resultado('exito', 'juegos/detecta', `${r.usuario} encontró una, faltan ${faltan}`)
         if (!faltan) partida.terminar()
         await r.reaccionar('exito')
-        partida.escuchar(await r.responder(await imagen(faltan ? 'detectaSigue' : 'detectaGano', false, { usuario: r.usuario })))
+        partida.escuchar(await r.responder(await imagen(faltan ? 'detectaSigue' : 'detectaGano', false, { usuario: r.usuario, premio: faltan ? '' : await premiarPodio(ctx, marcador, 'detecta', { nivel }) })))
       }
     })
     try {

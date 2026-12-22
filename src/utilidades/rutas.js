@@ -10,6 +10,7 @@ export const rutas = {
   stickersDeJuego: `${raiz}recursos/juegos`,
   dibujos: `${raiz}recursos/dibujos.zip`,
   mapa: `${raiz}recursos/mapa.json`,
+  economia: `${raiz}configuracion/economia.json`,
   fuente: `${raiz}recursos/LilitaOne.ttf`,
   mensajes: `${raiz}configuracion/mensajes.json`,
   motor: [`${raiz}src/nucleo`, `${raiz}src/utilidades`, `${raiz}src/index.js`],

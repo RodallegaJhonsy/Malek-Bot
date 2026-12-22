@@ -1,5 +1,6 @@
 import { randomInt } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
+import { premiar } from './progreso.js'
 import { abrirAlmacen } from '../utilidades/almacen.js'
 import * as consola from '../utilidades/consola.js'
 import { Problema } from '../utilidades/problema.js'
@@ -147,10 +148,11 @@ export function crearMarcador() {
   const puntos = new Map()
   const orden = () => [...puntos.values()].filter(p => p.puntos > 0).sort((a, b) => b.puntos - a.puntos)
   return {
-    sumar({ autor, usuario }, cuantos = 1) {
+    sumar({ autor, usuario, ids }, cuantos = 1) {
       const p = puntos.get(autor) ?? { puntos: 0 }
-      puntos.set(autor, { usuario, puntos: p.puntos + cuantos })
+      puntos.set(autor, { usuario, ids: ids ?? p.ids ?? [autor], puntos: p.puntos + cuantos })
     },
+    lista: orden,
     podio: () => orden().slice(0, 5).map((p, i) => `${MEDALLAS[i]} ${p.usuario}: *${p.puntos}*`).join('\n'),
     // Quien va ganando; si hay empate, nadie
     lider() {
@@ -177,7 +179,7 @@ export async function anotarRecord(chat, juego, usuario, puntos) {
 //   acierta(texto): true si es la respuesta
 //   etapas: pistas que salen a mitad de la ronda, [{ segundos, enviar() }]
 //   imagenFinal(): dibuja la imagen que acompaña el resultado
-export async function rondaRapida(ctx, { segundos, preguntar, acierta, unIntento = false, sueltas, respuesta, dato = '', etapas = [], imagenFinal }) {
+export async function rondaRapida(ctx, { nivel, segundos, preguntar, acierta, unIntento = false, sueltas, respuesta, dato = '', etapas = [], imagenFinal }) {
   const { sock, chat, frase } = ctx
   const yaJugaron = new Set()
   let inicio
@@ -196,7 +198,8 @@ export async function rondaRapida(ctx, { segundos, preguntar, acierta, unIntento
       const tiempo = ((Date.now() - inicio) / 1000).toFixed(1)
       consola.resultado('exito', 'juegos', `${r.usuario} acertó en ${tiempo} s`)
       await r.reaccionar('exito')
-      await r.responder(await resultado(frase('juegos.gano', { usuario: r.usuario, respuesta, tiempo }, dato)))
+      const premio = await premiar(r, ctx.comando, { nivel })
+      await r.responder(await resultado(frase('juegos.gano', { usuario: r.usuario, respuesta, tiempo, premio }, dato)))
     },
     alVencer: async () => sock.sendMessage(chat, await resultado(frase('juegos.tiempo', { respuesta }, dato)))
   })

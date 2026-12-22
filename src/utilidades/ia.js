@@ -33,6 +33,13 @@ async function pedir(cuerpo) {
   })
 }
 
+// Para !estado: cuántas consultas van hoy
+export function usoDeIA() {
+  uso ??= abrirAlmacen('uso-ia', { dia: '', consultas: 0 })
+  const consultas = uso.datos.dia === new Date().toLocaleDateString('sv-SE') ? uso.datos.consultas : 0
+  return { consultas, limite: ajustes.consultasIaPorDia }
+}
+
 // Le pregunta a Gemini y devuelve un objeto con la forma de "esquema" (JSON Schema).
 // La IA solo entrega datos: quien la llame debe revisar que tengan sentido antes de usarlos.
 export async function preguntarIA({ instrucciones, texto, esquema }) {

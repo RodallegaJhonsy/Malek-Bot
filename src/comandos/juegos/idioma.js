@@ -18,6 +18,7 @@ export default {
 
     const segundos = SEGUNDOS[nivel]
     await rondaRapida(ctx, {
+      nivel,
       segundos,
       respuesta: idioma.idioma,
       acierta: t => acierta(

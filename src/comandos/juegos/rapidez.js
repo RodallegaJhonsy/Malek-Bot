@@ -1,5 +1,6 @@
 import { abrirPartida, crearMarcador, exigirLibre } from '../../nucleo/juegos.js'
 import { resuelve, retoNuevo } from '../../nucleo/retos.js'
+import { premiarPodio } from '../../nucleo/progreso.js'
 import * as consola from '../../utilidades/consola.js'
 
 const RONDAS = 5
@@ -40,7 +41,7 @@ export default {
         const podio = marcador.podio()
         const lider = marcador.lider()
         const clave = !podio ? 'rapidezNadie' : lider ? 'rapidezGano' : 'rapidezEmpate'
-        return sock.sendMessage(chat, { text: frase(`juegos.${clave}`, { usuario: lider, podio }) })
+        return sock.sendMessage(chat, { text: frase(`juegos.${clave}`, { usuario: lider, podio, premio: podio ? await premiarPodio(ctx, marcador, 'rapidez', { minimo: 2 }) : '' }) })
       }
       const nuevo = await retoNuevo(chat)
       const actual = ++ronda

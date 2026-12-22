@@ -1,4 +1,5 @@
 import { abrirPartida, azar, exigirLibre, leerContenido, mezclar, sinRepetir } from '../../nucleo/juegos.js'
+import { premiar } from '../../nucleo/progreso.js'
 import * as consola from '../../utilidades/consola.js'
 import { kilometros } from '../../utilidades/mapa.js'
 import { leerNumero, numeroBonito } from '../../utilidades/textos.js'
@@ -44,7 +45,7 @@ export default {
         if (n === undefined || intentos.has(r.autor)) return
         // "150 millones" y "150" son lo mismo si la pregunta ya habla de millones
         if (p.unidad.startsWith('millones') && n >= 1e6) n /= 1e6
-        intentos.set(r.autor, { usuario: r.usuario, n, lejos: Math.abs(n - p.respuesta) })
+        intentos.set(r.autor, { usuario: r.usuario, ids: r.ids, n, lejos: Math.abs(n - p.respuesta) })
         await r.reaccionar('anotado')
       },
       async alVencer() {
@@ -53,7 +54,7 @@ export default {
         consola.resultado('exito', 'juegos', `${orden[0].usuario} fue quien más se acercó`)
         const puestos = orden.slice(0, MEDALLAS.length).map((x, i) => `${MEDALLAS[i]} ${x.usuario}: *${cifra(x.n)}*`).join('\n')
         const clave = orden[0].lejos === 0 ? 'estimacionExacta' : 'estimacionGano'
-        await sock.sendMessage(chat, { text: frase(`juegos.${clave}`, { usuario: orden[0].usuario, respuesta, puestos }, p.dato) })
+        await sock.sendMessage(chat, { text: frase(`juegos.${clave}`, { usuario: orden[0].usuario, respuesta, puestos, premio: orden.length >= 2 ? await premiar({ sock, chat, ...orden[0] }, 'estimacion') : frase('progreso.pocosJugadores', { minimo: 2 }) }, p.dato) })
       }
     })
     try {

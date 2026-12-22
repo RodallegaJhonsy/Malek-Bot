@@ -11,6 +11,8 @@ import { comandos } from './comandos.js'
 import { grupos } from './grupos.js'
 import { atenderJuegos } from './juegos.js'
 import { moderar } from './moderacion.js'
+import { bloqueoDe, estaApagado } from './control.js'
+import { porComando, porMensaje } from './progreso.js'
 
 class Fallo extends Error {} // error esperado: su texto se le muestra a la persona
 class Demora extends Error {}
@@ -98,9 +100,13 @@ export function crearManejador(sock, { reiniciar } = {}) {
       })
     }
     if (ajustes.soloEnGrupos && !esGrupo && !esDueno) return
+    // Con el bot apagado en el grupo solo se escucha al dueño cuando lo vuelve a encender
+    if (esGrupo && estaApagado(chat) && !(esDueno && pareceComando && comandos.buscar(nombre)?.nombre === 'bot')) return
 
     // ── Silenciados, enlaces y spam ──
     if (esGrupo && !esAdmin && !esDueno && (await moderar({ sock, msg, chat, usuario, ids: identidades(key), invitacion: esInvitacion(msg.message) }))) return
+    // A quien el dueño bloqueó, el bot no le hace caso en ningún grupo
+    if (!esDueno && bloqueoDe(identidades(key))) return
 
     // ── Herramientas para responder ──
     const comando = pareceComando ? comandos.buscar(nombre) : undefined
@@ -110,6 +116,7 @@ export function crearManejador(sock, { reiniciar } = {}) {
         bot: ajustes.nombreBot,
         prefijo: ajustes.prefijo,
         usuario,
+        premio: '',
         comando: comando?.nombre ?? consola.limpiar(nombre, 20),
         ...variables
       }, extra)
@@ -140,6 +147,7 @@ export function crearManejador(sock, { reiniciar } = {}) {
         citado: contextoDe(msg).stanzaId || undefined
       }
       if (texto && !(await atenderJuegos(respuesta))) await atenderHecho(respuesta)
+      if (esGrupo && texto) await porMensaje(respuesta).catch(e => consola.error('No se pudo sumar la XP', e))
       return
     }
 
@@ -179,7 +187,7 @@ export function crearManejador(sock, { reiniciar } = {}) {
       await reaccionar('cargando')
       const contexto = {
         sock, msg, chat, autor, usuario, numero, datos, esGrupo, esDueno, comandos, categorias, ajustes, frase, tarjeta, responder, usoDe, reiniciar,
-        idsDelBot, esBotAdmin,
+        idsDelBot, esBotAdmin, comando: comando.nombre, ids: identidades(key),
         rango: esDueno ? 'dueno' : esAdmin ? 'admin' : 'todos',
         texto: pedido.trim().slice(nombre.length).trim(),
         datosGrupo: () => (esGrupo ? grupos.datos(sock, chat) : undefined),
@@ -189,6 +197,7 @@ export function crearManejador(sock, { reiniciar } = {}) {
       if (comando.botAdmin) grupos.olvidar(chat) // pudo cambiar el grupo: volver a pedir sus datos
       await reaccionar('exito')
       consola.resultado('exito', ruta, tiempo(), respondido)
+      if (esGrupo) await porComando({ sock, chat, ids: identidades(key), usuario }).catch(e => consola.error('No se pudo sumar la XP', e))
     } catch (error) {
       const e = error instanceof Problema ? new Fallo(frase(error.clave) || error.clave) : error
       if (e instanceof Fallo) {

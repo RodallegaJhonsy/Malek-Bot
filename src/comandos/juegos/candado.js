@@ -1,4 +1,5 @@
 import { abrirPartida, exigirCupo, mezclar } from '../../nucleo/juegos.js'
+import { premiar } from '../../nucleo/progreso.js'
 import * as consola from '../../utilidades/consola.js'
 import { COLOR, escrito, pantalla } from '../../utilidades/dibujo.js'
 
@@ -52,7 +53,7 @@ export default {
         if (abierto || !quedan) {
           partida.terminar()
           await r.reaccionar(abierto ? 'exito' : 'error')
-          return r.responder(await imagen(abierto ? 'candadoGano' : 'candadoFin', { abierto, final: !abierto, usuario: r.usuario }))
+          return r.responder(await imagen(abierto ? 'candadoGano' : 'candadoFin', { abierto, final: !abierto, usuario: r.usuario, premio: abierto ? await premiar(r, 'candado') : '' }))
         }
         partida.escuchar(await r.responder(await imagen('candadoSigue', { usuario: r.usuario })))
         partida.renovar()

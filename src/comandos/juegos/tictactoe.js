@@ -1,5 +1,6 @@
 import { abrirPartida, azar, elegir, exigirCupo } from '../../nucleo/juegos.js'
 import { prepararDuelo } from '../../nucleo/duelo.js'
+import { premiar } from '../../nucleo/progreso.js'
 import * as consola from '../../utilidades/consola.js'
 import { COLOR, escrito, pantalla } from '../../utilidades/dibujo.js'
 
@@ -80,7 +81,8 @@ export default {
           partida.terminar()
           consola.resultado('exito', 'juegos/tictactoe', gano ? `ganó ${nombres[gano]}` : 'empate')
           const clave = !gano ? 'tictactoeEmpate' : gano === 'O' && contraBot ? 'tictactoePerdio' : 'tictactoeGano'
-          return r.responder(await imagen(clave, { ganador: nombres[gano] }))
+          const premio = clave === 'tictactoeGano' ? await premiar(r, 'tictactoe', { nivel, amigo: !contraBot, rival: contraBot ? undefined : gano === 'X' ? mentions[0] : ctx.autor }) : ''
+          return r.responder(await imagen(clave, { ganador: nombres[gano], premio }))
         }
         partida.escuchar(await r.responder(await imagen('tictactoeSigue')))
         partida.renovar()

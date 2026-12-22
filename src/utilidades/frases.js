@@ -62,8 +62,8 @@ export function tarjeta(tipo, titulo, texto) {
 // Si el mensaje tiene "tipo", sale en una tarjeta. "extra" agrega una línea al final de la tarjeta.
 export function frase(ruta, variables = {}, extra = '') {
   const valor = ruta.split('.').reduce((o, k) => (o && Object.hasOwn(o, k) ? o[k] : undefined), frases)
-  if (!valor || Array.isArray(valor) || typeof valor !== 'object') return rellenar(unir(valor), variables)
+  if (!valor || Array.isArray(valor) || typeof valor !== 'object') return rellenar(unir(valor), variables).trimEnd()
   if (!valor.tipo) return ''
-  const texto = rellenar(unir(valor.texto), variables)
+  const texto = rellenar(unir(valor.texto), variables).replace(/\s+$/, '') // una línea vacía al final, como un {premio} sin premio, sobra
   return tarjeta(valor.tipo, rellenar(valor.titulo ?? '', variables), extra ? `${texto}\n${extra}` : texto)
 }

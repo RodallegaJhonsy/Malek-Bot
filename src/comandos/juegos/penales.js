@@ -1,4 +1,5 @@
 import { abrirPartida, azar, elegir, exigirCupo } from '../../nucleo/juegos.js'
+import { premiar } from '../../nucleo/progreso.js'
 import * as consola from '../../utilidades/consola.js'
 import { COLOR, escrito, pantalla } from '../../utilidades/dibujo.js'
 
@@ -78,7 +79,7 @@ export default {
           partida.terminar()
           const gano = goles(juego.mios) > goles(juego.suyos)
           consola.resultado('exito', 'juegos/penales', `${usuario} ${goles(juego.mios)} - ${goles(juego.suyos)} bot`)
-          return r.responder(await imagen(gano ? 'penalesGano' : 'penalesPerdio', jugada, que))
+          return r.responder(await imagen(gano ? 'penalesGano' : 'penalesPerdio', jugada, { ...que, premio: gano ? await premiar(r, 'penales') : '' }))
         }
         const subita = juego.mios.length >= TIROS ? frase('juegos.penalSubita') : frase('juegos.penalNumero', { numero: juego.mios.length + 1, tiros: TIROS })
         partida.escuchar(await r.responder(await imagen('penalesSigue', jugada, { ...que, subita })))

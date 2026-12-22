@@ -3,6 +3,7 @@ import { ajustes } from '../utilidades/ajustes.js'
 import * as consola from '../utilidades/consola.js'
 import { grupos } from './grupos.js'
 import { atenderMovimiento } from './moderacion.js'
+import { estaApagado } from './control.js'
 
 const acciones = {
   add: '➕ Entró',
@@ -28,7 +29,7 @@ export function avisarEventos(sock) {
   sock.ev.on('group-participants.update', (movimiento) => {
     const { id, participants, action } = movimiento
     if (acciones[action]) seguro(mostrar(id, `${acciones[action]}: ${participants.map(quien).join(', ')}`))
-    seguro(atenderMovimiento(sock, movimiento))
+    if (!estaApagado(movimiento.id)) seguro(atenderMovimiento(sock, movimiento))
   })
   sock.ev.on('groups.update', lista => {
     for (const g of lista) if (g.id && g.subject) seguro(mostrar(g.id, `✏️ Nuevo nombre: ${g.subject}`))

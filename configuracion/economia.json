@@ -1,0 +1,33 @@
+{
+  "_ayuda": "Premios y límites de las monedas y la experiencia (XP). Cada grupo lleva su propia cuenta. Se recarga solo al guardar.",
+  "minimoPersonas": 3,
+  "victoriasPorDia": 20,
+  "mitadDesde": 11,
+  "contraLaMismaPersonaPorDia": 3,
+  "xpPorMoneda": 1,
+  "chat": { "cadaSegundos": 60, "xpMinimo": 2, "xpMaximo": 4, "maximoPorDia": 120, "letrasMinimas": 8, "palabrasMinimas": 2 },
+  "comandos": { "cadaSegundos": 30, "xp": 2, "maximoPorDia": 40 },
+  "podio": [1, 0.6, 0.35],
+  "juegos": {
+    "bandera": 8, "idioma": 8, "trivia": 8, "intruso": 8,
+    "pixel": 10, "zoom": 10, "mapamundi": 10, "anagrama": 10, "definicion": 10, "marca": 10, "app": 10, "desaparecido": 10,
+    "estimacion": 12, "conexiones": 12, "jeroglifico": 12, "donde": 12, "intruso2": 15,
+    "ahorcado": 20, "candado": 20, "caminominado": 20, "detecta": 20, "rapidez": 20, "asociacion": 20,
+    "palabra": 25, "sopa": 25, "stop": 25, "tormenta": 30,
+    "dados21": 5, "penales": 8,
+    "mayor": { "porAcierto": 2, "minimo": 3, "maximo": 20 },
+    "tictactoe": { "facil": 2, "normal": 6, "amigo": 10 },
+    "damas": { "facil": 6, "normal": 15, "dificil": 30, "amigo": 20 }
+  },
+  "dificil": 1.5,
+  "rangos": [
+    [0, "💧", "Suraimu", "スライム"], [3, "👺", "Goburin", "ゴブリン"], [8, "🗡️", "Hobugoburin", "ホブゴブリン"],
+    [15, "🪓", "Ōga", "オーガ"], [25, "👹", "Kijin", "鬼人"], [40, "🐺", "Tenpesuto Urufu", "テンペストウルフ"],
+    [60, "🌑", "Majin", "魔人"], [85, "👿", "Akuma", "悪魔"], [115, "🦇", "Jōi Akuma", "上位悪魔"],
+    [150, "🔥", "Āku Dēmon", "アークデーモン"], [200, "⚔️", "Dēmon Rōdo", "デーモンロード"], [260, "😈", "Maō", "魔王"],
+    [330, "✴️", "Okutaguramu", "八星魔王"], [420, "👑", "Shinnaru Maō", "真なる魔王"], [520, "🌪️", "Bōfūryū", "暴風竜"],
+    [650, "🐉", "Ryūshu", "竜種"], [800, "🌌", "Seiōryū", "星王竜"]
+  ],
+  "rangoDelDueno": ["🌟", "Sōzōshin", "創造神"],
+  "xpPorNivel": 50
+}

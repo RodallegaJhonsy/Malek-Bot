@@ -19,6 +19,7 @@ export default {
 
     const segundos = SEGUNDOS[nivel]
     await rondaRapida(ctx, {
+      nivel,
       segundos,
       unIntento: true, // si no, bastaría con probar las cuatro letras
       sueltas: t => !!letraDe(t),

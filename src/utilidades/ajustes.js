@@ -26,7 +26,8 @@ const opcionales = {
   otrosPrefijos: [['.', '#', '$'], v => Array.isArray(v) && v.every(tipos.prefijo)],
   zonaHoraria: ['America/Bogota', v => { try { return !!new Intl.DateTimeFormat('es', { timeZone: v }) && typeof v === 'string' } catch { return false } }],
   modeloIA: ['gemini-3.1-flash-lite', v => typeof v === 'string' && v !== ''],
-  consultasIaPorDia: [100, v => Number.isInteger(v) && v >= 0]
+  consultasIaPorDia: [100, v => Number.isInteger(v) && v >= 0],
+  telefonoCompletoEnPerfil: [false, v => typeof v === 'boolean']
 }
 
 // Este objeto siempre es el mismo; al recargar cambian sus valores
