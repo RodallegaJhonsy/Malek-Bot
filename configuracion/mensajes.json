@@ -264,6 +264,23 @@
     "noDisponible": "La IA no me respondió. Intenta otra vez en un momento 🤖"
   },
 
+  "acortar": {
+    "_ayuda": "!acortar <enlace> [nombre]. Los enlaces los crea is.gd y no caducan",
+    "listo": {
+      "tipo": "exito",
+      "titulo": "Enlace corto",
+      "texto": ["🔗 {corto}", "", "_Antes:_ {largo}"]
+    },
+    "sinEnlace": "Escribe el enlace después del comando, o responde a un mensaje que lo tenga.",
+    "yaCorto": "Ese enlace ya es corto 😄",
+    "muyLargo": "Ese enlace es demasiado largo para acortarlo.",
+    "reglasNombre": "El nombre del enlace va de 5 a 30 letras, números o _ (sin espacios ni tildes).",
+    "malEnlace": "is.gd no acepta ese enlace. Revisa que esté bien escrito.",
+    "malNombre": "Ese nombre ya lo tiene otro enlace, o no se puede usar. Prueba con otro.",
+    "muchos": "Acorté demasiados enlaces seguidos. Espera un minuto ⏳",
+    "caido": "is.gd no respondió. Intenta otra vez en un rato 📡"
+  },
+
   "recordatorio": {
     "listo": {
       "tipo": "exito",
@@ -442,6 +459,32 @@
       ]
     },
     "zoomPista": "🔭 *Pista {pista} de {pistas}*\n> Responde a esta imagen",
+    "cancion": {
+      "tipo": "juego",
+      "titulo": "¿Qué canción es?",
+      "texto": [
+        "🎧 Escucha la nota de voz: son *{oyes} segundos*  ·  {nivel}",
+        "> ⏳ Tienen *{segundos} segundos* y van saliendo pistas",
+        "> 💬 _Escribe el nombre de la canción. Puedes intentar varias veces_"
+      ]
+    },
+    "cancionArtista": "🎤 *Pista:* es de *{artista}*",
+    "cancionLetras": "🔤 *Pista:* empieza por *{letra}* y tiene *{letras}* letras",
+    "cancionDato": "🎤 {artista}  ·  💿 {album}",
+    "sinMusica": "No pude traer la canción de Deezer. Intenta otra vez en un momento 🎧",
+    "pokemon": {
+      "tipo": "juego",
+      "titulo": "¿Quién es ese Pokémon?",
+      "texto": [
+        "",
+        "> ⏳ Tienen *{segundos} segundos*  ·  {nivel}",
+        "> 💬 _Escribe su nombre. Puedes intentar varias veces_"
+      ]
+    },
+    "pokemonTipo": "🧬 *Pista:* es tipo *{tipos}* — {genero}",
+    "pokemonLetras": "🔤 *Pista:* empieza por *{letra}* y tiene *{letras}* letras",
+    "pokemonDato": "📕 #{numero}  ·  {tipos}  ·  Generación {gen}",
+    "sinPokemon": "No pude traer la imagen del Pokémon. Intenta otra vez en un momento ⚡",
     "mapamundi": {
       "tipo": "juego",
       "titulo": "Ubicación exacta",

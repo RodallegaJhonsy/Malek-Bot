@@ -11,7 +11,7 @@
   "juegos": {
     "bandera": 8, "idioma": 8, "trivia": 8, "intruso": 8,
     "pixel": 10, "zoom": 10, "mapamundi": 10, "anagrama": 10, "definicion": 10, "marca": 10, "app": 10, "desaparecido": 10,
-    "estimacion": 12, "conexiones": 12, "jeroglifico": 12, "donde": 12, "intruso2": 15,
+    "estimacion": 12, "conexiones": 12, "jeroglifico": 12, "donde": 12, "intruso2": 15, "cancion": 12, "pokemon": 10,
     "ahorcado": 20, "candado": 20, "caminominado": 20, "detecta": 20, "rapidez": 20, "asociacion": 20,
     "palabra": 25, "sopa": 25, "stop": 25, "tormenta": 30,
     "dados21": 5, "penales": 8,

@@ -26,7 +26,10 @@ if (!soloMotor && !errores.length) {
 }
 if (!soloMotor) {
   const { leerContenido } = await import('../src/nucleo/juegos.js')
-  for (const nombre of ['banderas', 'idiomas', 'palabras', 'lugares', 'estimaciones', 'jeroglificos', 'definiciones', 'rapidez', 'logos', 'fotos', 'parecidos', 'emojis']) await probar(`contenido/${nombre}.json`, () => leerContenido(nombre))
+  for (const nombre of ['banderas', 'idiomas', 'palabras', 'lugares', 'estimaciones', 'jeroglificos', 'definiciones', 'rapidez', 'logos', 'fotos', 'parecidos', 'emojis', 'canciones', 'pokemon']) await probar(`contenido/${nombre}.json`, () => leerContenido(nombre))
+  for (const c of (await probar('contenido/canciones.json', () => leerContenido('canciones'))) ?? []) {
+    if (!c.artista || !c.titulo || !Array.isArray(c.otros) || !['facil', 'dificil'].includes(c.nivel)) errores.push(`contenido/canciones.json: revisa "${c.titulo}"`)
+  }
   for (const p of (await probar('contenido/trivia.json', () => leerContenido('trivia'))) ?? []) {
     const bien = p.pregunta && p.tema && ['facil', 'dificil'].includes(p.nivel) && new Set([p.correcta, ...(p.incorrectas ?? [])]).size === 4
     if (!bien) errores.push(`contenido/trivia.json: revisa la pregunta "${p.pregunta}"`)

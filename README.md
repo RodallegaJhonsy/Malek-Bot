@@ -16,8 +16,8 @@ src/
   comandos/         cada carpeta es una categoría del menú
     general/        menu, ping, perfil, top, baltop
     admin/          info, kick, open, close, link, resetlink, promote, demote, delete, tagall, warn, mute, unmute, ban, unban, antilink, antispam, welcome, goodbye, setdesc
-    juegos/         dado, moneda, bandera, trivia, idioma, palabra, rendirse, pixel, zoom, mapamundi, intruso, estimacion, conexiones, jeroglifico, ahorcado, anagrama, definicion, rapidez, sopa, asociacion, tictactoe, mayor, dados21, caminominado, candado, detecta, tormenta, intruso2, desaparecido, donde, marca, app, penales, stop, damas
-    tools/          sticker, toimg, ttp, tomp3, tts, comprimir, qr, leerqr, recordatorio, recordatorios, hecho, cancelar
+    juegos/         cancion, pokemon, dado moneda, bandera, trivia, idioma, palabra, rendirse, pixel, zoom, mapamundi, intruso, estimacion, conexiones, jeroglifico, ahorcado, anagrama, definicion, rapidez, sopa, asociacion, tictactoe, mayor, dados21, caminominado, candado, detecta, tormenta, intruso2, desaparecido, donde, marca, app, penales, stop, damas
+    tools/          acortar, sticker toimg, ttp, tomp3, tts, comprimir, qr, leerqr, recordatorio, recordatorios, hecho, cancelar
     dueno/          reiniciar, estado, bot, bloquear, desbloquear, anuncio
   nucleo/           el motor: conexión, permisos, recarga (no hace falta tocarlo)
   utilidades/       terminal, textos y lectura de mensajes
@@ -85,6 +85,8 @@ Cada grupo tiene sus propias reglas, en `datos/moderacion.json`. Los límites de
 | `!desaparecido` | memorizar emojis; el bot los oculta y pregunta cuál falta |
 | `!donde` | foto real de un lugar, con opciones (`facil`) o escribiendo (`dificil`). Necesita internet |
 | `!marca`, `!app` | adivinar el logo pixelado, que se aclara cada 8 segundos. Necesita internet |
+| `!cancion` | suena una nota de voz con un pedazo de la canción (Deezer) y gana quien diga el nombre. Fácil: 30 s de audio y pistas del artista y la primera letra. Difícil: solo 10 s. Las canciones están en `contenido/canciones.json` |
+| `!pokemon` | ¿Quién es ese Pokémon? Silueta en negro con pistas de tipo y letras. `!pokemon facil` (1.ª generación), `!pokemon dificil` (todas) o `!pokemon 1` a `9` para una generación |
 | `!penales` | tanda de 5 tiros contra el bot; zonas del 1 al 6 |
 | `!stop` | 5 categorías con una letra, en un solo mensaje. Gemini revisa las respuestas (4 por partida) |
 | `!damas` | contra el bot (`facil`, normal, `dificil`) o `!damas @amigo`. `grande` usa tablero de 8×8 |
@@ -168,6 +170,7 @@ El texto de cada recordatorio se envía a Google. `consultasIaPorDia` limita cu�
 | `!comprimir fuerte` | pesa menos, con menos calidad |
 | `!qr texto` | crea un código QR |
 | `!leerqr` | lee los QR y códigos de barras de una foto |
+| `!acortar enlace` | acorta un enlace largo con is.gd (o el del mensaje que respondes). `!acortar enlace minombre` le pone tu nombre: de 5 a 30 letras, números o _ |
 
 `!comprimir` acepta archivos de hasta 100 MB. Trabaja uno a la vez y aparte de los stickers, para no frenar el bot.
 
